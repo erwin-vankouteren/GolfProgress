@@ -14,6 +14,13 @@ public sealed class CheckoutRequest
     public bool Coaching { get; init; }
 }
 
+/// <summary>A subscription bought in the Android app (#311): Google Play's purchase token.</summary>
+public sealed class GooglePlayPurchaseRequest
+{
+    [Required, MaxLength(512)]
+    public string PurchaseToken { get; init; } = "";
+}
+
 /// <summary>A Stripe page to send the user to: checkout or the Customer Portal.</summary>
 public sealed class RedirectResponse
 {

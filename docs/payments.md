@@ -92,16 +92,32 @@ and a Subscribe button; they also hide the actions in read-only, so the 402 is a
 
 | Endpoint | Purpose |
 |---|---|
-| `POST /me/subscription/google-play` | The app sends a purchase token after buying; the API checks it with the Play Developer API (`purchases.subscriptionsv2`), acknowledges it and records it |
-| `POST /webhooks/google-play` | Real-time developer notifications, pushed by a Pub/Sub subscription: renewals, cancellations, holds, revocations |
+| `POST /me/subscription/google-play` | The app sends a purchase token after buying; the API checks it with the Play Developer API (`purchases.subscriptionsv2`), records it and acknowledges it. 204; 400 for a token Play doesn't know; 409 `already-subscribed` or `purchase-of-another-account` |
+| `POST /webhooks/google-play` | Real-time developer notifications, pushed by a Pub/Sub subscription: renewals, cancellations, holds, refunds. Each push carries a token Google signs for the push subscription's audience and service account; anything else is a 401 |
 
 Products in Play Console: subscription `premium` (base plans `monthly`, `yearly`) and
-subscription `coaching` (base plans `monthly`, `yearly`). The app passes the user's id as
-`obfuscatedAccountId`, so a notification can be matched to an account.
+subscription `coaching` (base plans `monthly`, `yearly`). They're two purchases, each with
+its own token: the app sells the subscription first, and then Coaching for the same period.
+The app passes the user's id as `obfuscatedAccountId`, so a notification can be matched
+to an account, and so nobody can claim another account's token.
+
+**Every change is read from Play.** A notification only says which token changed; the API
+then reads it, so notifications that arrive twice, late, or before the app's call give the
+same result. A token the API hasn't seen yet is recorded from its notification too, for the
+account it was bought for: a purchase counts even if the app stopped before sending it.
+On every start the app also sends any purchase Play hasn't had acknowledged.
+
+**Acknowledging, and refunds by not doing so:** Play refunds a purchase that isn't
+acknowledged within three days. The API acknowledges once it has recorded the purchase,
+and leaves it unacknowledged when it refuses it (subscribed already), so Play refunds it.
+
+**Changing plan:** switching period in Play gives a new token that names the old one
+(`linkedPurchaseToken`); the old row ends.
 
 **One subscription at a time:** someone subscribed in one place sees "Managed in Google
-Play" or "Managed on the web" in the other, with a link there to manage it, and can't buy a
-second. The Android app never points to the web to pay (Play's payments policy).
+Play" or "Managed on the web" in the other, and can't buy a second. The Android app
+doesn't link to the web at all: it only says the subscription was bought on the website,
+as Play's payments policy doesn't allow pointing to other ways to pay.
 
 ## Data model
 
@@ -120,9 +136,9 @@ everyone is in the launch period: `plan` is `Trial` and `trialEndsAt` is null.
 ## Privacy, tax and legal
 
 - **Payment details** never reach us: Stripe and Google take them. We keep the customer and
-  subscription ids, status and dates. Account deletion cancels a Stripe subscription and
-  deletes the rows; a Play subscription is cancelled in Play by the user (the app says so
-  before deleting).
+  subscription ids, status and dates. Account deletion cancels the subscription and deletes
+  the rows: a Stripe one ends at once, a Play one stops renewing and lasts to the end of
+  its period. If either can't be reached, nothing is deleted.
 - **VAT:** as the seller on the web, we charge Dutch VAT, or the customer's country's
   through the EU One-Stop Shop. The prices are what customers pay, VAT included, and the VAT
   is accounted for outside Stripe (Stripe Tax is off: `stripeAutomaticTax`); registering
@@ -147,10 +163,27 @@ everyone is in the launch period: `plan` is `Trial` and `trialEndsAt` is null.
      `customer.subscription.created`, `.updated` and `.deleted`.
    - Into the environment's Key Vault, **before** setting `stripePrices`: the secret key as
      `stripe-secret-key`, the webhook's signing secret as `stripe-webhook-secret`.
-2. **Google Play:** the two subscriptions and their base plans in Play Console; a Pub/Sub
-   topic for real-time notifications with a push subscription to
-   `https://api.golfprogress.app/webhooks/google-play`; the release service account gets
-   "View financial data" and "Manage orders and subscriptions".
+2. **Google Play.** Play has no test mode: staging and production check purchases of the
+   same app, and license testers buy without paying.
+   - A **payments profile** linked to the developer account (Play Console → Setup →
+     Payments profile), and a build with the Billing Library on a testing track: Play
+     Console only lets you create subscriptions after that.
+   - Subscriptions **`premium`** (base plans `monthly` €2.99 and `yearly` €29) and
+     **`coaching`** (`monthly` €1.99, `yearly` €19), auto-renewing, with no offers (the
+     trial is the API's).
+   - A Google Cloud **service account for the API**, separate from the release one, so the
+     API's key can't publish the app. In Play Console → Users and permissions it gets "View
+     financial data" and "Manage orders and subscriptions" for the app. Its JSON key goes
+     into the environment's Key Vault as `google-play-service-account`.
+   - A **Pub/Sub topic** that Play publishes to (grant
+     `google-play-developer-notifications@system.gserviceaccount.com` "Pub/Sub Publisher"
+     on it), named in Play Console → Monetization setup → Real-time developer notifications.
+     A **push subscription** on it to `https://<api>/webhooks/google-play` with
+     authentication on: a service account to sign as, and the endpoint URL as audience.
+     Production and staging each get their own push subscription on the same topic.
+   - `googlePlay` in `infra/<environment>.bicepparam`: `{ pushAudience, pushServiceAccount }`,
+     the push subscription's audience and service account. Set it only after the key is in
+     Key Vault: the settings refer to it.
 3. **OSS VAT registration** with the Belastingdienst, before the first EU sale outside the
    Netherlands.
 

@@ -24,6 +24,39 @@ public sealed class PaymentsOptions
     public string WebAppUrl { get; set; } = "http://localhost:5173";
 
     public StripeOptions Stripe { get; set; } = new();
+
+    public GooglePlayOptions GooglePlay { get; set; } = new();
+}
+
+/// <summary>
+/// Google Play, for subscribing in the Android app (#311). Play has no test mode: staging
+/// and production check purchases of the same app, and license testers' purchases cost
+/// nothing. Subscribing in the app is off until the service account's key is set; the
+/// notifications webhook is off until the push settings are too.
+/// </summary>
+public sealed class GooglePlayOptions
+{
+    /// <summary>The app whose purchases are checked.</summary>
+    public string PackageName { get; set; } = "com.golfprogress.app";
+
+    /// <summary>
+    /// The JSON key of the Google Cloud service account the API calls the Play Developer API
+    /// as. In Play Console it needs "View financial data" and "Manage orders and subscriptions".
+    /// </summary>
+    public string? ServiceAccountKey { get; set; }
+
+    /// <summary>
+    /// The audience set on the Pub/Sub push subscription's authentication: every push carries
+    /// a token Google signed for it.
+    /// </summary>
+    public string? PushAudience { get; set; }
+
+    /// <summary>The service account email the push subscription signs its tokens as.</summary>
+    public string? PushServiceAccount { get; set; }
+
+    public bool Configured => !string.IsNullOrWhiteSpace(ServiceAccountKey) && !string.IsNullOrWhiteSpace(PackageName);
+
+    public bool PushConfigured => !string.IsNullOrWhiteSpace(PushAudience) && !string.IsNullOrWhiteSpace(PushServiceAccount);
 }
 
 /// <summary>

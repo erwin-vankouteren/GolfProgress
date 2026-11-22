@@ -44,6 +44,9 @@ param stripePrices object = {}
 @description('Let Stripe Tax add VAT at checkout. Off: the prices are what customers pay, and VAT is accounted for outside Stripe.')
 param stripeAutomaticTax bool = false
 
+@description('Google Play subscriptions (docs/payments.md → "Setup outside the code"): { pushAudience, pushServiceAccount }, as set on the Pub/Sub push subscription. Empty leaves subscribing in the Android app off. Put the API service account\'s JSON key in Key Vault first, as google-play-service-account: the settings refer to it.')
+param googlePlay object = {}
+
 @description('When subscriptions start (docs/payments.md → "Existing accounts"), as an ISO date such as 2027-01-15T00:00:00Z. Empty: the free launch period.')
 param paymentsLaunchDate string = ''
 
@@ -277,6 +280,13 @@ var paymentSettings = concat(
         { name: 'Payments__Stripe__CoachingMonthPrice', value: stripePrices.coachingMonth }
         { name: 'Payments__Stripe__CoachingYearPrice', value: stripePrices.coachingYear }
         { name: 'Payments__Stripe__AutomaticTax', value: string(stripeAutomaticTax) }
+      ],
+  empty(googlePlay)
+    ? []
+    : [
+        { name: 'Payments__GooglePlay__ServiceAccountKey', value: '@Microsoft.KeyVault(${keyVaultRef};SecretName=google-play-service-account)' }
+        { name: 'Payments__GooglePlay__PushAudience', value: googlePlay.pushAudience }
+        { name: 'Payments__GooglePlay__PushServiceAccount', value: googlePlay.pushServiceAccount }
       ]
 )
 
