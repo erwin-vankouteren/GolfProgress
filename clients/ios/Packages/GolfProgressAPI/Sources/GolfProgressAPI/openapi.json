@@ -5048,6 +5048,83 @@
         ]
       }
     },
+    "/me/subscription/google-play": {
+      "post": {
+        "tags": [
+          "Subscriptions"
+        ],
+        "operationId": "recordGooglePlayPurchase",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GooglePlayPurchaseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The access token is missing, invalid or expired. Refresh it and retry once.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error. The traceId matches the server's log entry.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/me/timeline": {
       "get": {
         "tags": [
@@ -6399,6 +6476,20 @@
               "CantTellYet",
               "NotMeasured"
             ],
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GooglePlayPurchaseRequest": {
+        "required": [
+          "purchaseToken"
+        ],
+        "type": "object",
+        "properties": {
+          "purchaseToken": {
+            "maxLength": 512,
+            "minLength": 1,
             "type": "string"
           }
         },

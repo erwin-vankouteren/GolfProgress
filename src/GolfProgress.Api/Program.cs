@@ -303,6 +303,9 @@ builder.Services.AddScoped<GolfProgress.Api.Services.PlanService>();
 // Subscribing on the web with Stripe (#310).
 builder.Services.AddSingleton<GolfProgress.Api.Services.Payments.IStripeGateway, GolfProgress.Api.Services.Payments.StripeGateway>();
 builder.Services.AddScoped<GolfProgress.Api.Services.Payments.StripeSubscriptions>();
+// Subscribing in the Android app with Google Play (#311).
+builder.Services.AddSingleton<GolfProgress.Api.Services.Payments.IGooglePlayGateway, GolfProgress.Api.Services.Payments.GooglePlayGateway>();
+builder.Services.AddScoped<GolfProgress.Api.Services.Payments.GooglePlaySubscriptions>();
 
 var app = builder.Build();
 

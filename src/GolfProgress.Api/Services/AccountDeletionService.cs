@@ -70,7 +70,7 @@ public sealed class AccountDeletionService
         foreach (var goal in await _db.PracticeGoals.Where(x => x.GolferId != userId && x.CoachId == userId).ToListAsync(ct))
             goal.CoachId = null;
         // Subscriptions (#309): the records of what they paid for. Cancelling with the provider
-        // comes with Stripe (#310); a Google Play subscription is cancelled in Play by the user.
+        // comes first, in UsersController (#310, #311).
         _db.Subscriptions.RemoveRange(await _db.Subscriptions.Where(x => x.UserId == userId).ToListAsync(ct));
         _db.Users.Remove(user);
 

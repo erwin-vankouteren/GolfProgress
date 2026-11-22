@@ -25,6 +25,7 @@ public sealed class UsersController : ControllerBase
     private readonly ILogger<UsersController> _logger;
     private readonly PlanService _plans;
     private readonly GolfProgress.Api.Services.Payments.StripeSubscriptions _stripe;
+    private readonly GolfProgress.Api.Services.Payments.GooglePlaySubscriptions _googlePlay;
 
     public UsersController(
         GolfProgressDbContext db,
@@ -33,10 +34,12 @@ public sealed class UsersController : ControllerBase
         AccountDeletionService accountDeletion,
         ILogger<UsersController> logger,
         PlanService plans,
-        GolfProgress.Api.Services.Payments.StripeSubscriptions stripe)
+        GolfProgress.Api.Services.Payments.StripeSubscriptions stripe,
+        GolfProgress.Api.Services.Payments.GooglePlaySubscriptions googlePlay)
     {
         _plans = plans;
         _stripe = stripe;
+        _googlePlay = googlePlay;
         _db = db;
         _hasher = hasher;
         _passwordThrottle = passwordThrottle;
@@ -248,15 +251,17 @@ public sealed class UsersController : ControllerBase
             return this.FieldError(nameof(request.Password), "The password is incorrect.");
         }
 
-        // Nobody should keep paying for an account that's gone (#310): if Stripe can't be reached,
-        // nothing is deleted and they can try again. A Google Play subscription is cancelled in Play.
+        // Nobody should keep paying for an account that's gone (#310, #311): if Stripe or Google
+        // Play can't be reached, nothing is deleted and they can try again. A Play subscription
+        // stops renewing and lasts to the end of its period; a Stripe one ends at once.
         try
         {
             await _stripe.CancelAllAsync(userId, ct);
+            await _googlePlay.CancelAllAsync(userId, ct);
         }
-        catch (Exception e) when (e is Stripe.StripeException or HttpRequestException)
+        catch (Exception e) when (e is Stripe.StripeException or Google.GoogleApiException or HttpRequestException)
         {
-            _logger.LogWarning(e, "Couldn't cancel the Stripe subscription of account {UserId} before deleting it.", userId);
+            _logger.LogWarning(e, "Couldn't cancel the subscription of account {UserId} before deleting it.", userId);
             return Problem(statusCode: StatusCodes.Status503ServiceUnavailable,
                 title: "Your subscription couldn't be cancelled, so your account wasn't deleted. Please try again.");
         }
