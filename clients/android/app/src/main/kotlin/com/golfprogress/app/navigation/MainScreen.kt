@@ -2,6 +2,7 @@ package com.golfprogress.app.navigation
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -74,6 +75,12 @@ import com.golfprogress.app.rounds.RoundDetailScreen
 import com.golfprogress.app.rounds.RoundFormScreen
 import com.golfprogress.app.rounds.RoundFormViewModel
 import com.golfprogress.app.rounds.RoundsListScreen
+import com.golfprogress.app.subscription.LocalCanLog
+import com.golfprogress.app.subscription.PlanBannerBar
+import com.golfprogress.app.subscription.PlanViewModel
+import com.golfprogress.app.subscription.SubscriptionCard
+import com.golfprogress.app.subscription.canLog
+import com.golfprogress.app.subscription.planBanner
 import com.golfprogress.app.ui.common.Load
 import com.golfprogress.app.ui.common.OfflineBanner
 import java.util.UUID
@@ -142,7 +149,14 @@ fun MainScreen(
     val current = Destination.entries.firstOrNull { it.route == backStack?.destination?.route } ?: Destination.Home
     val coachEntry: CoachEntryViewModel = hiltViewModel()
     val hasStudents by coachEntry.hasStudents.collectAsStateWithLifecycle()
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { coachEntry.refresh() }
+    // The plan (#314): after the trial without a subscription, nothing new is logged.
+    val planViewModel: PlanViewModel = hiltViewModel()
+    val me by planViewModel.me.collectAsStateWithLifecycle()
+    val canLog = canLog(me)
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        coachEntry.refresh()
+        planViewModel.refresh()
+    }
 
     Scaffold(
         topBar = {
@@ -174,7 +188,7 @@ fun MainScreen(
         },
         bottomBar = {
             NavigationBar {
-                bottomBar.forEach { (destination, icon) ->
+                bottomBar.filter { (destination, _) -> canLog || destination != Destination.LogRound }.forEach { (destination, icon) ->
                     BottomItem(destination, icon, selected = destination == current) {
                         navController.navigateTo(destination)
                     }
@@ -185,64 +199,84 @@ fun MainScreen(
         val logRound = { navController.navigateTo(Destination.LogRound) }
         Column(Modifier.padding(padding)) {
             OfflineBanner()
-            NavHost(navController, startDestination = Destination.Home.route, modifier = Modifier.weight(1f)) {
-                val openRound = { id: UUID -> navController.navigate("rounds/$id") }
-                composable(Destination.Home.route) {
-                    DashboardScreen(
-                        onLogRound = logRound,
-                        onOpenRound = openRound,
-                        onOpenPractice = { id -> navController.navigate("practice/$id") },
-                    )
-                }
-                composable(Destination.Rounds.route) { RoundsListScreen(onOpenRound = openRound, onLogRound = logRound) }
-                // After saving, the new round's detail replaces the form: that score is the reward.
-                composable(Destination.LogRound.route) {
-                    RoundFormScreen(onSaved = { id ->
-                        navController.navigate("rounds/$id") { popUpTo(Destination.LogRound.route) { inclusive = true } }
-                    })
-                }
-                composable(Destination.RoundDetail.route, arguments = listOf(roundIdArgument)) {
-                    RoundDetailScreen(
-                        onEdit = { id -> navController.navigate("rounds/$id/edit") },
-                        onDeleted = { navController.popBackStack() },
-                        onAddReflection = { id -> navController.navigate("rounds/$id/reflect") },
-                        feedback = feedback,
-                    )
-                }
-                composable(Destination.EditRound.route, arguments = listOf(roundIdArgument)) {
-                    RoundFormScreen(onSaved = { navController.popBackStack() })
-                }
-                composable(Destination.AddReflection.route, arguments = listOf(roundIdArgument)) {
-                    ReflectionScreen(onSaved = { navController.popBackStack() })
-                }
-                composable(Destination.Practice.route) {
-                    PracticeListScreen(
-                        onOpen = { id -> navController.navigate("practice/$id") },
-                        onLogPractice = { navController.navigate(Destination.LogPractice.route) },
-                        onOpenGoal = { id -> navController.navigate("practice/goals/$id") },
-                    )
-                }
-                composable(Destination.LogPractice.route) {
-                    LogPracticeScreen(onSaved = { id ->
-                        navController.navigate("practice/$id") { popUpTo(Destination.LogPractice.route) { inclusive = true } }
-                    })
-                }
-                composable(
-                    Destination.PracticeDetail.route,
-                    arguments = listOf(navArgument(PracticeDetailViewModel.SESSION_ID) { type = NavType.StringType }),
-                ) { PracticeDetailScreen(onDeleted = { navController.popBackStack() }, feedback = feedback) }
-                composable(
-                    Destination.GoalDetail.route,
-                    arguments = listOf(navArgument(GoalDetailViewModel.GOAL_ID) { type = NavType.StringType }),
-                ) { GoalDetailScreen(onOpenSession = { id -> navController.navigate("practice/$id") }) }
-                composable(Destination.Progress.route) { ProgressScreen(onLogRound = logRound) }
-                composable(Destination.Profile.route) {
-                    ProfileScreen(onSignOut = onSignOut, onOpenCoaches = { navController.navigate(Destination.Coaches.route) })
-                }
-                composable(Destination.Coaches.route) { CoachesScreen() }
-                studentScreens(navController, coachId = userId)
+            if (current != Destination.Profile) {
+                PlanBannerBar(me?.let { planBanner(it) }, onSubscribe = { navController.navigate(Destination.Profile.route) })
+            }
+            CompositionLocalProvider(LocalCanLog provides canLog) {
+                MainNavHost(navController, logRound, feedback, onSignOut, userId)
             }
         }
+    }
+}
+
+@Composable
+private fun ColumnScope.MainNavHost(
+    navController: NavHostController,
+    logRound: () -> Unit,
+    feedback: FeedbackSlot,
+    onSignOut: () -> Unit,
+    userId: UUID?,
+) {
+    NavHost(navController, startDestination = Destination.Home.route, modifier = Modifier.weight(1f)) {
+        val openRound = { id: UUID -> navController.navigate("rounds/$id") }
+        composable(Destination.Home.route) {
+            DashboardScreen(
+                onLogRound = logRound,
+                onOpenRound = openRound,
+                onOpenPractice = { id -> navController.navigate("practice/$id") },
+            )
+        }
+        composable(Destination.Rounds.route) { RoundsListScreen(onOpenRound = openRound, onLogRound = logRound) }
+        // After saving, the new round's detail replaces the form: that score is the reward.
+        composable(Destination.LogRound.route) {
+            RoundFormScreen(onSaved = { id ->
+                navController.navigate("rounds/$id") { popUpTo(Destination.LogRound.route) { inclusive = true } }
+            })
+        }
+        composable(Destination.RoundDetail.route, arguments = listOf(roundIdArgument)) {
+            RoundDetailScreen(
+                onEdit = { id -> navController.navigate("rounds/$id/edit") },
+                onDeleted = { navController.popBackStack() },
+                onAddReflection = { id -> navController.navigate("rounds/$id/reflect") },
+                feedback = feedback,
+            )
+        }
+        composable(Destination.EditRound.route, arguments = listOf(roundIdArgument)) {
+            RoundFormScreen(onSaved = { navController.popBackStack() })
+        }
+        composable(Destination.AddReflection.route, arguments = listOf(roundIdArgument)) {
+            ReflectionScreen(onSaved = { navController.popBackStack() })
+        }
+        composable(Destination.Practice.route) {
+            PracticeListScreen(
+                onOpen = { id -> navController.navigate("practice/$id") },
+                onLogPractice = { navController.navigate(Destination.LogPractice.route) },
+                onOpenGoal = { id -> navController.navigate("practice/goals/$id") },
+            )
+        }
+        composable(Destination.LogPractice.route) {
+            LogPracticeScreen(onSaved = { id ->
+                navController.navigate("practice/$id") { popUpTo(Destination.LogPractice.route) { inclusive = true } }
+            })
+        }
+        composable(
+            Destination.PracticeDetail.route,
+            arguments = listOf(navArgument(PracticeDetailViewModel.SESSION_ID) { type = NavType.StringType }),
+        ) { PracticeDetailScreen(onDeleted = { navController.popBackStack() }, feedback = feedback) }
+        composable(
+            Destination.GoalDetail.route,
+            arguments = listOf(navArgument(GoalDetailViewModel.GOAL_ID) { type = NavType.StringType }),
+        ) { GoalDetailScreen(onOpenSession = { id -> navController.navigate("practice/$id") }) }
+        composable(Destination.Progress.route) { ProgressScreen(onLogRound = logRound) }
+        composable(Destination.Profile.route) {
+            ProfileScreen(
+                onSignOut = onSignOut,
+                onOpenCoaches = { navController.navigate(Destination.Coaches.route) },
+                subscription = { SubscriptionCard() },
+            )
+        }
+        composable(Destination.Coaches.route) { CoachesScreen() }
+        studentScreens(navController, coachId = userId)
     }
 }
 

@@ -384,7 +384,7 @@
     <string name="delete_account">Delete account</string>
     <string name="delete_account_hint">Permanently deletes your account and everything in it.</string>
     <string name="delete_account_title">Delete your account?</string>
-    <string name="delete_account_body">This permanently deletes your account and all your rounds, scores, reflections and practice sessions, and signs you out everywhere. It can\'t be undone.</string>
+    <string name="delete_account_body">This permanently deletes your account and all your rounds, scores, reflections and practice sessions, and signs you out everywhere. A subscription stops renewing. It can\'t be undone.</string>
     <string name="delete_my_account">Delete my account</string>
     <string name="app_version">Version %1$s</string>
     <string name="privacy_policy">Privacy policy</string>
@@ -582,4 +582,35 @@
     <!-- Coaching as an add-on (#312) -->
     <string name="coaching_needed">Coaching isn\'t part of your subscription at the moment, so you can\'t invite a coach.</string>
     <string name="student_paused">Paused: they don\'t have Coaching at the moment. You\'ll see their golf again when they add it.</string>
+
+    <!-- Subscribing in the app (#314, docs/payments.md) -->
+    <string name="subscription">Subscription</string>
+    <string name="plan_launch">GolfProgress is free during its launch period.</string>
+    <string name="plan_read_only">Your free trial has ended.</string>
+    <string name="trial_ends_on">Your free trial runs until %1$s.</string>
+    <string name="subscribed_monthly">Monthly subscription</string>
+    <string name="subscribed_yearly">Yearly subscription</string>
+    <string name="coaching_included">Coaching included</string>
+    <string name="subscription_renews">Renews on %1$s.</string>
+    <string name="subscription_cancels">Ends on %1$s and won\'t renew.</string>
+    <string name="managed_on_the_web">You subscribed on the GolfProgress website. Change or cancel it there.</string>
+    <string name="coaching_hint">Invite your coach to follow your rounds and practice, give feedback and set practice goals.</string>
+    <string name="add_coaching_for">Add Coaching, %1$s</string>
+    <string name="manage_in_google_play">Manage in Google Play</string>
+    <string name="subscription_unavailable">Subscribing isn\'t available at the moment.</string>
+    <string name="billing_period">Pay</string>
+    <string name="coaching_after_subscribing">Once you\'ve subscribed, you can add Coaching to work with a coach.</string>
+    <string name="offline_cant_subscribe">You\'re offline. Connect to subscribe.</string>
+    <string name="working">Working…</string>
+    <string name="subscribe">Subscribe</string>
+    <string name="already_subscribed">You already have a subscription, so this purchase wasn\'t added. Google Play refunds it within a few days.</string>
+    <string name="purchase_of_another_account">This Google account already has a GolfProgress subscription, for another GolfProgress account.</string>
+    <string name="subscribed_offline">Thanks for subscribing! It shows here once you\'re back online.</string>
+    <string name="subscribe_failed">Subscribing didn\'t work. Please try again.</string>
+    <string name="purchase_pending">Your payment is being processed. Your subscription starts once it\'s complete.</string>
+    <string name="subscription_done">Thanks for subscribing! It can take a moment to show here.</string>
+    <string name="read_only_banner">Your free trial has ended. Everything you\'ve logged is still here; subscribe to log new rounds and practice.</string>
+    <string name="trial_ending_banner">Your free trial ends on %1$s. Subscribe to keep logging your golf.</string>
+    <string name="price_per_month">%1$s a month</string>
+    <string name="price_per_year">%1$s a year</string>
 </resources>

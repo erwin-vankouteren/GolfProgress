@@ -356,6 +356,8 @@ fun ProfileScreen(
     onOpenCoaches: () -> Unit = {},
     viewModel: ProfileViewModel = hiltViewModel(),
     online: Boolean = isOnline(),
+    /** Profile → Subscription (#314), first: the plan banner's Subscribe opens it. */
+    subscription: @Composable () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(state.deleted) { if (state.deleted) onSignOut() }
@@ -369,6 +371,7 @@ fun ProfileScreen(
                 .padding(DesignTokens.Spacing.lg),
         verticalArrangement = Arrangement.spacedBy(DesignTokens.Spacing.lg),
     ) {
+        subscription()
         when (val me = state.me) {
             Load.Loading -> Skeleton(blocks = 2)
             is Load.Failed -> LoadError(R.string.profile_load_error, viewModel::retry)

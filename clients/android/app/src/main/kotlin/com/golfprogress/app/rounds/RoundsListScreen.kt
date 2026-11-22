@@ -49,6 +49,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.golfprogress.api.generated.models.RoundResponse
 import com.golfprogress.app.R
+import com.golfprogress.app.subscription.LocalCanLog
 import com.golfprogress.app.ui.common.ConfirmDialog
 import com.golfprogress.app.ui.common.EmptyState
 import com.golfprogress.app.ui.common.Load
@@ -96,6 +97,8 @@ fun RoundsListContent(
     /** A student's rounds, for their coach (#208): no logging or deleting. */
     readOnly: Boolean = false,
 ) {
+    // After the trial, rounds can be read but not logged or deleted (#314).
+    val canChange = !readOnly && LocalCanLog.current
     val list = rememberLazyListState()
     // Load the next page a few rows before the end.
     LaunchedEffect(list, state.rounds.size) {
@@ -120,10 +123,16 @@ fun RoundsListContent(
                     if (state.rounds.isEmpty() && readOnly) {
                         item { EmptyState(R.string.student_rounds_empty) }
                     } else if (state.rounds.isEmpty()) {
-                        item { EmptyState(R.string.rounds_empty, action = R.string.log_first_round, onAction = onLogRound) }
+                        item {
+                            EmptyState(
+                                R.string.rounds_empty,
+                                action = R.string.log_first_round.takeIf { canChange },
+                                onAction = onLogRound,
+                            )
+                        }
                     } else {
                         items(state.rounds, key = { it.roundId }) { round ->
-                            if (readOnly) {
+                            if (!canChange) {
                                 RoundRow(round, onOpen = { onOpenRound(round.roundId) }, onDelete = null)
                             } else {
                                 SwipeToDelete(onDelete = { onAskToDelete(round) }) {

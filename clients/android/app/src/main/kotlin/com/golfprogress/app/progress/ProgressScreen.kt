@@ -60,6 +60,7 @@ import com.golfprogress.api.generated.models.UserBaselineResponse
 import com.golfprogress.app.R
 import com.golfprogress.app.rounds.Fact
 import com.golfprogress.app.rounds.FormProblem
+import com.golfprogress.app.subscription.LocalCanLog
 import com.golfprogress.app.ui.common.Confidence
 import com.golfprogress.app.ui.common.ConfidenceBadge
 import com.golfprogress.app.ui.common.EmptyState
@@ -108,7 +109,11 @@ fun ProgressScreen(
             is Load.Failed -> LoadError(R.string.progress_load_error, viewModel::retry)
             is Load.Loaded ->
                 if (count.value == 0) {
-                    EmptyState(R.string.progress_empty, action = R.string.log_first_round, onAction = onLogRound)
+                    EmptyState(
+                        R.string.progress_empty,
+                        action = R.string.log_first_round.takeIf { LocalCanLog.current },
+                        onAction = onLogRound,
+                    )
                 } else {
                     TimelineSection(state, count.value, viewModel)
                     MonthlySection(state.monthly, viewModel::retryMonthly)
@@ -417,7 +422,8 @@ private fun ReviewSection(
                             monthName(month, locale),
                         ),
                     )
-                if (!state.nothingToReview) ReviewForm(state, review.value != null, viewModel, online)
+                // After the trial, reviews already made can be read but no new one made (#314).
+                if (!state.nothingToReview && LocalCanLog.current) ReviewForm(state, review.value != null, viewModel, online)
             }
         }
     }

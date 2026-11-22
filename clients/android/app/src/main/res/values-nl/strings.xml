@@ -385,7 +385,7 @@
     <string name="delete_account">Account verwijderen</string>
     <string name="delete_account_hint">Verwijdert je account en alles erin definitief.</string>
     <string name="delete_account_title">Je account verwijderen?</string>
-    <string name="delete_account_body">Dit verwijdert je account en al je rondes, scores, reflecties en trainingssessies definitief, en logt je overal uit. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="delete_account_body">Dit verwijdert je account en al je rondes, scores, reflecties en trainingssessies definitief, en logt je overal uit. Een abonnement wordt niet meer verlengd. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="delete_my_account">Mijn account verwijderen</string>
     <string name="app_version">Versie %1$s</string>
     <string name="privacy_policy">Privacybeleid</string>
@@ -583,4 +583,35 @@
     <!-- Coaching as an add-on (#312) -->
     <string name="coaching_needed">Coaching hoort op dit moment niet bij je abonnement, dus je kunt geen coach uitnodigen.</string>
     <string name="student_paused">Gepauzeerd: deze golfer heeft op dit moment geen coaching. Je ziet hun golf weer zodra die coaching toevoegt.</string>
+
+    <!-- Abonneren in de app (#314, docs/payments.md) -->
+    <string name="subscription">Abonnement</string>
+    <string name="plan_launch">GolfProgress is gratis tijdens de introductieperiode.</string>
+    <string name="plan_read_only">Je gratis proefperiode is voorbij.</string>
+    <string name="trial_ends_on">Je gratis proefperiode loopt tot %1$s.</string>
+    <string name="subscribed_monthly">Maandabonnement</string>
+    <string name="subscribed_yearly">Jaarabonnement</string>
+    <string name="coaching_included">Inclusief coaching</string>
+    <string name="subscription_renews">Wordt verlengd op %1$s.</string>
+    <string name="subscription_cancels">Eindigt op %1$s en wordt niet verlengd.</string>
+    <string name="managed_on_the_web">Je hebt je abonnement op de website van GolfProgress afgesloten. Wijzig of beëindig het daar.</string>
+    <string name="coaching_hint">Nodig je coach uit om je rondes en training te volgen, feedback te geven en trainingsdoelen te stellen.</string>
+    <string name="add_coaching_for">Coaching toevoegen, %1$s</string>
+    <string name="manage_in_google_play">Beheren in Google Play</string>
+    <string name="subscription_unavailable">Abonneren is op dit moment niet mogelijk.</string>
+    <string name="billing_period">Betalen</string>
+    <string name="coaching_after_subscribing">Zodra je een abonnement hebt, kun je coaching toevoegen om met een coach te werken.</string>
+    <string name="offline_cant_subscribe">Je bent offline. Maak verbinding om je te abonneren.</string>
+    <string name="working">Bezig…</string>
+    <string name="subscribe">Abonneren</string>
+    <string name="already_subscribed">Je hebt al een abonnement, dus deze aankoop is niet toegevoegd. Google Play betaalt hem binnen een paar dagen terug.</string>
+    <string name="purchase_of_another_account">Dit Google-account heeft al een GolfProgress-abonnement, voor een ander GolfProgress-account.</string>
+    <string name="subscribed_offline">Bedankt voor je abonnement! Het staat hier zodra je weer online bent.</string>
+    <string name="subscribe_failed">Abonneren is niet gelukt. Probeer het opnieuw.</string>
+    <string name="purchase_pending">Je betaling wordt verwerkt. Je abonnement begint zodra die rond is.</string>
+    <string name="subscription_done">Bedankt voor je abonnement! Het kan even duren voordat het hier staat.</string>
+    <string name="read_only_banner">Je gratis proefperiode is voorbij. Alles wat je hebt ingevoerd staat er nog; neem een abonnement om nieuwe rondes en trainingen in te voeren.</string>
+    <string name="trial_ending_banner">Je gratis proefperiode eindigt op %1$s. Neem een abonnement om je golf te blijven bijhouden.</string>
+    <string name="price_per_month">%1$s per maand</string>
+    <string name="price_per_year">%1$s per jaar</string>
 </resources>
