@@ -34,6 +34,7 @@ import com.golfprogress.api.generated.models.FitnessScoreResponse
 import com.golfprogress.app.R
 import com.golfprogress.app.feedback.NewFromYourCoachCard
 import com.golfprogress.app.feedback.UnreadDestination
+import com.golfprogress.app.subscription.LocalCanLog
 import com.golfprogress.app.ui.common.Confidence
 import com.golfprogress.app.ui.common.ConfidenceBadge
 import com.golfprogress.app.ui.common.EmptyState
@@ -101,7 +102,11 @@ fun DashboardContent(
                     val lastRound = dashboard.value.lastRound
                     if (lastRound == null) {
                         item {
-                            EmptyState(R.string.home_empty, action = R.string.log_first_round, onAction = onLogRound)
+                            EmptyState(
+                                R.string.home_empty,
+                                action = R.string.log_first_round.takeIf { LocalCanLog.current },
+                                onAction = onLogRound,
+                            )
                         }
                     } else {
                         cards(dashboard.value, lastRound, state.pillars, onOpenRound)

@@ -8,6 +8,7 @@ import com.golfprogress.app.data.ApiPracticeRepository
 import com.golfprogress.app.data.ApiProgressRepository
 import com.golfprogress.app.data.ApiRoundsRepository
 import com.golfprogress.app.data.ApiStudentRepository
+import com.golfprogress.app.data.ApiSubscriptionRepository
 import com.golfprogress.app.data.ApiUserRepository
 import com.golfprogress.app.data.CoachingRepository
 import com.golfprogress.app.data.DashboardRepository
@@ -17,6 +18,7 @@ import com.golfprogress.app.data.PracticeRepository
 import com.golfprogress.app.data.ProgressRepository
 import com.golfprogress.app.data.RoundsRepository
 import com.golfprogress.app.data.StudentRepository
+import com.golfprogress.app.data.SubscriptionRepository
 import com.golfprogress.app.data.UserRepository
 import dagger.Binds
 import dagger.Module
@@ -53,4 +55,7 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun students(repository: ApiStudentRepository): StudentRepository
+
+    @Binds
+    abstract fun subscriptions(repository: ApiSubscriptionRepository): SubscriptionRepository
 }

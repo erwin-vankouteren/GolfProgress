@@ -23,6 +23,7 @@ robolectric = "4.17"
 vico = "3.3.1"
 sentry = "8.60.0"
 sentry-gradle = "6.23.0"
+billing = "8.3.0"
 
 [libraries]
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
@@ -59,6 +60,7 @@ junit4 = { module = "junit:junit", version.ref = "junit4" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 vico-compose-m3 = { module = "com.patrykandpatrick.vico:compose-m3", version.ref = "vico" }
 sentry-android-core = { module = "io.sentry:sentry-android-core", version.ref = "sentry" }
+billing-ktx = { module = "com.android.billingclient:billing-ktx", version.ref = "billing" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

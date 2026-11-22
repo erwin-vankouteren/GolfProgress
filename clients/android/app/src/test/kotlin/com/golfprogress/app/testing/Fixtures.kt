@@ -20,6 +20,7 @@ import com.golfprogress.api.generated.models.RoundResponse
 import com.golfprogress.api.generated.models.RoundTimelinePointResponse
 import com.golfprogress.api.generated.models.StudentOverviewResponse
 import com.golfprogress.api.generated.models.StudentResponse
+import com.golfprogress.api.generated.models.SubscriptionResponse
 import com.golfprogress.api.generated.models.UserBaselineResponse
 import com.golfprogress.api.generated.models.UserResponse
 import java.time.LocalDate
@@ -147,6 +148,8 @@ object Fixtures {
         emailFeedbackDigest: Boolean = true,
         emailCoachDigest: Boolean = true,
         plan: UserResponse.Plan = UserResponse.Plan.Trial,
+        trialEndsAt: OffsetDateTime? = null,
+        subscription: SubscriptionResponse? = null,
     ) = UserResponse(
         userId = userId,
         email = "erwin@example.test",
@@ -164,9 +167,9 @@ object Fixtures {
         emailFeedbackDigest = emailFeedbackDigest,
         emailCoachDigest = emailCoachDigest,
         plan = plan,
-        trialEndsAt = null,
+        trialEndsAt = trialEndsAt,
         coaching = true,
-        subscription = null,
+        subscription = subscription,
     )
 
     /** A round as the API returns it after saving [request], scored 72. */

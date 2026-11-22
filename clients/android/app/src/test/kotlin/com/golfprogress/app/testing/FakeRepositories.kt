@@ -40,6 +40,7 @@ import com.golfprogress.app.data.RoundReader
 import com.golfprogress.app.data.RoundsRepository
 import com.golfprogress.app.data.StudentGoals
 import com.golfprogress.app.data.StudentRepository
+import com.golfprogress.app.data.SubscriptionRepository
 import com.golfprogress.app.data.UserRepository
 import com.golfprogress.app.di.RepositoryModule
 import com.golfprogress.app.feedback.FeedbackTarget
@@ -449,6 +450,10 @@ object FakeRepositories {
         private set
     lateinit var students: FakeStudentRepository
         private set
+    lateinit var subscriptions: FakeSubscriptionRepository
+        private set
+    lateinit var billing: FakeBilling
+        private set
 
     fun reset() {
         dashboard = FakeDashboardRepository()
@@ -460,6 +465,8 @@ object FakeRepositories {
         feedback = FakeFeedbackRepository()
         goals = FakeGoalsRepository()
         students = FakeStudentRepository()
+        subscriptions = FakeSubscriptionRepository()
+        billing = FakeBilling()
     }
 
     init {
@@ -496,6 +503,9 @@ object FakeRepositoryModule {
 
     @Provides
     fun students(): StudentRepository = FakeRepositories.students
+
+    @Provides
+    fun subscriptions(): SubscriptionRepository = FakeRepositories.subscriptions
 }
 
 /** Practice sessions in memory, newest first; creating answers id 8. */

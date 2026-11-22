@@ -26,6 +26,8 @@ class ApiProblem(
     val errors: Map<String, List<String>> = emptyMap(),
     /** For 429s: seconds to wait before trying again, from the Retry-After header. */
     val retryAfterSeconds: Int? = null,
+    /** The problem type's URI, where the API sets one, e.g. …/problems/subscription-required. */
+    val type: String? = null,
 ) : RuntimeException(detail ?: title ?: "Request failed with status $status") {
 
     /**
@@ -63,6 +65,7 @@ class ApiProblem(
                 traceId = string("traceId"),
                 errors = errors,
                 retryAfterSeconds = retryAfterSeconds,
+                type = string("type"),
             )
         }
     }

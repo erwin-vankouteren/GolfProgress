@@ -43,6 +43,7 @@ import com.golfprogress.app.R
 import com.golfprogress.app.feedback.FeedbackSlot
 import com.golfprogress.app.feedback.FeedbackTarget
 import com.golfprogress.app.feedback.NoFeedback
+import com.golfprogress.app.subscription.LocalCanLog
 import com.golfprogress.app.ui.common.Confidence
 import com.golfprogress.app.ui.common.ConfidenceBadge
 import com.golfprogress.app.ui.common.ConfirmDialog
@@ -102,6 +103,8 @@ fun RoundDetailContent(
     /** A student's round, for their coach (#208): no editing, deleting or reflecting. */
     readOnly: Boolean = false,
 ) {
+    // After the trial, a round can be read but not changed (#314).
+    val locked = readOnly || !LocalCanLog.current
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(DesignTokens.Spacing.lg),
         verticalArrangement = Arrangement.spacedBy(DesignTokens.Spacing.lg),
@@ -113,8 +116,8 @@ fun RoundDetailContent(
                 if (detail.value == null) {
                     RoundGone()
                 } else {
-                    Detail(detail.value, onAddReflection, online, feedback, readOnly)
-                    if (!readOnly) {
+                    Detail(detail.value, onAddReflection, online, feedback, locked)
+                    if (!locked) {
                         Button(
                             onClick = onEdit,
                             enabled = online,
@@ -184,7 +187,7 @@ private fun Detail(
 
     StatsCard(round)
     feedback(FeedbackTarget.Round, round.roundId)
-    // A coach sees reflections only when they're shared, and can't add one.
+    // A coach sees reflections only when they're shared, and can't add one; nor can anyone after the trial.
     if (!readOnly) {
         ReflectionsCard(detail.reflections, onAddReflection, online, feedback)
     } else if (detail.reflections.isNotEmpty()) {

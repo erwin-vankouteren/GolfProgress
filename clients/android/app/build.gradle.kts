@@ -129,6 +129,8 @@ dependencies {
     implementation(libs.vico.compose.m3)
     // Crash reporting (#119); the core SDK alone, as the app has no native code.
     implementation(libs.sentry.android.core)
+    // Subscribing in the app (#314): Play requires its own billing for a subscription sold in it.
+    implementation(libs.billing.ktx)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)

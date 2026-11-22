@@ -78,6 +78,7 @@ import com.golfprogress.app.goals.YourGoalsForStudent
 import com.golfprogress.app.rounds.DateField
 import com.golfprogress.app.rounds.Fact
 import com.golfprogress.app.rounds.FormProblem
+import com.golfprogress.app.subscription.LocalCanLog
 import com.golfprogress.app.ui.common.ConfirmDialog
 import com.golfprogress.app.ui.common.EmptyState
 import com.golfprogress.app.ui.common.Load
@@ -119,6 +120,8 @@ fun PracticeListScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     // A student's practice, for their coach: read-only, with the goals they set.
     val readOnly = viewModel.studentId != null
+    // After the trial, practice can be read but not logged (#314).
+    val canLog = !readOnly && LocalCanLog.current
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
     val list = rememberLazyListState()
     LaunchedEffect(list, state.sessions.size) {
@@ -156,9 +159,15 @@ fun PracticeListScreen(
                     if (state.sessions.isEmpty() && readOnly) {
                         item { EmptyState(R.string.student_practice_empty) }
                     } else if (state.sessions.isEmpty()) {
-                        item { EmptyState(R.string.practice_empty, action = R.string.log_practice, onAction = onLogPractice) }
+                        item {
+                            EmptyState(
+                                R.string.practice_empty,
+                                action = R.string.log_practice.takeIf { canLog },
+                                onAction = onLogPractice,
+                            )
+                        }
                     } else {
-                        if (!readOnly) {
+                        if (canLog) {
                             item {
                                 Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.Spacing.md)) {
                                     Button(onClick = onLogPractice, modifier = Modifier.heightIn(min = DesignTokens.touchTarget)) {
@@ -433,7 +442,7 @@ fun PracticeDetailScreen(
                     SessionDetail(session)
                     feedback(FeedbackTarget.PracticeSession, session.practiceSessionId)
                     // A student's session, for their coach (#208), is read-only.
-                    if (viewModel.studentId == null) {
+                    if (viewModel.studentId == null && LocalCanLog.current) {
                         OutlinedButton(
                             onClick = viewModel::askToDelete,
                             enabled = online,
