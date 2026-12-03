@@ -241,6 +241,20 @@ public sealed class DigestTests : IAsyncLifetime
         Assert.Equal(new DateOnly(2026, 11, 16), service.WeeklySlot(new DateOnly(2026, 11, 21)));
     }
 
+    [Fact]
+    public void TheWorker_WaitsUntilTheNextSendHour_SoTheDatabaseCanPause()
+    {
+        var at = (int hour, int minute) => new DateTimeOffset(2026, 11, 16, hour, minute, 0, TimeSpan.Zero);
+
+        Assert.Equal(TimeSpan.FromMinutes(90), DigestWorker.UntilNextSend(at(5, 30), 7));
+        // At or after the send hour, the next one is tomorrow's: this one has just run.
+        Assert.Equal(TimeSpan.FromDays(1), DigestWorker.UntilNextSend(at(7, 0), 7));
+        Assert.Equal(TimeSpan.FromHours(23.5), DigestWorker.UntilNextSend(at(7, 30), 7));
+        // A time in another offset counts in UTC.
+        Assert.Equal(TimeSpan.FromHours(1),
+            DigestWorker.UntilNextSend(new DateTimeOffset(2026, 11, 16, 7, 0, 0, TimeSpan.FromHours(1)), 7));
+    }
+
     // ------------------------------------------------------------ preferences
 
     [Fact]

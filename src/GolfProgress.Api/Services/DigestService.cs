@@ -216,7 +216,11 @@ public sealed class DigestService
     }
 }
 
-/// <summary>Checks every few minutes whether a digest is due (<see cref="DigestService"/>).</summary>
+/// <summary>
+/// Sends the digests that are due (<see cref="DigestService"/>): once at startup, for a send
+/// missed while the app was down, then at each day's send hour. Between those it leaves the
+/// database alone, so a serverless database can pause; a failed run is retried sooner.
+/// </summary>
 public sealed class DigestWorker : BackgroundService
 {
     private readonly IServiceScopeFactory _scopes;
@@ -234,20 +238,40 @@ public sealed class DigestWorker : BackgroundService
     {
         if (!_options.Enabled) return;
 
-        using var timer = new PeriodicTimer(TimeSpan.FromMinutes(_options.CheckIntervalMinutes));
-        do
+        while (!stoppingToken.IsCancellationRequested)
         {
+            TimeSpan wait;
             try
             {
                 using var scope = _scopes.CreateScope();
                 await scope.ServiceProvider.GetRequiredService<DigestService>().RunDueAsync(DateTimeOffset.UtcNow, stoppingToken);
+                wait = UntilNextSend(DateTimeOffset.UtcNow, _options.SendHourUtc);
             }
             catch (Exception e) when (e is not OperationCanceledException)
             {
-                // A failed check must not stop the app; it's tried again next time.
+                // A failed run must not stop the app, nor wait a day: a paused database
+                // can take a minute to resume, longer than a connection waits.
                 _log.LogError(e, "Sending digests failed.");
+                wait = TimeSpan.FromMinutes(_options.RetryMinutes);
+            }
+
+            try
+            {
+                await Task.Delay(wait, stoppingToken);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
             }
         }
-        while (await timer.WaitForNextTickAsync(stoppingToken));
+    }
+
+    /// <summary>How long from <paramref name="now"/> until the next send hour.</summary>
+    internal static TimeSpan UntilNextSend(DateTimeOffset now, int sendHourUtc)
+    {
+        var utc = now.ToUniversalTime();
+        var next = new DateTimeOffset(utc.Date.AddHours(sendHourUtc), TimeSpan.Zero);
+        if (next <= utc) next = next.AddDays(1);
+        return next - utc;
     }
 }

@@ -167,7 +167,11 @@ resource sql 'Microsoft.Sql/servers@2023-08-01-preview' = {
 }
 
 // Staging: serverless, pausing after an hour idle, since it's idle most of the time; the
-// first request after a quiet spell waits up to a minute for it to resume.
+// first request after a quiet spell waits up to a minute for it to resume. It runs on Azure
+// SQL's free offer: the first 100,000 vCore seconds of each month are free (about 40 hours
+// awake), and past them it's billed as usual rather than paused, so staging never stops.
+// The offer only applies to a new database: an existing one can't be switched over
+// (docs/deployment.md → "Costs").
 // Production: Standard S0 (10 DTUs), always on, so nobody waits. Scale up when it's busy.
 var databaseSku = isProduction
   ? { name: 'S0', tier: 'Standard' }
@@ -181,6 +185,10 @@ var databaseProperties = isProduction
   : {
       autoPauseDelay: 60
       minCapacity: json('0.5')
+      useFreeLimit: true
+      freeLimitExhaustionBehavior: 'BillOverUsage'
+      // Staging's data is test data: no need to pay for copies in the paired region.
+      requestedBackupStorageRedundancy: 'Local'
     }
 
 resource database 'Microsoft.Sql/servers/databases@2023-08-01-preview' = {
@@ -327,8 +335,9 @@ resource alertGroup 'Microsoft.Insights/actionGroups@2023-01-01' = if (alertsCon
   }
 }
 
-// Calls /client-config every 5 minutes from three places in Europe, and checks the
-// certificate has at least a week left.
+// Calls /client-config every 15 minutes from two places in Europe, and checks the
+// certificate has at least a week left. Each call is billed: three places every 5 minutes
+// cost about €15 a month, this about €3.
 resource availabilityTest 'Microsoft.Insights/webtests@2022-06-15' = if (alertsConfigured) {
   name: '${name}-api-availability-${environment}'
   location: location
@@ -340,13 +349,12 @@ resource availabilityTest 'Microsoft.Insights/webtests@2022-06-15' = if (alertsC
     Name: 'API answers (${environment})'
     Kind: 'standard'
     Enabled: true
-    Frequency: 300
+    Frequency: 900
     Timeout: 30
     RetryEnabled: true
     Locations: [
       { Id: 'emea-nl-ams-azr' }
       { Id: 'emea-gb-db3-azr' }
-      { Id: 'emea-fr-pra-edge' }
     ]
     Request: {
       RequestUrl: '${publicApiUrl}/client-config'
@@ -361,7 +369,7 @@ resource availabilityTest 'Microsoft.Insights/webtests@2022-06-15' = if (alertsC
   }
 }
 
-// Down: the test failed from at least two of its three locations.
+// Down: the test failed from both its locations. The window spans one run of the test.
 resource availabilityAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = if (alertsConfigured) {
   name: '${name}-api-down-${environment}'
   location: 'global'
@@ -370,8 +378,8 @@ resource availabilityAlert 'Microsoft.Insights/metricAlerts@2018-03-01' = if (al
     severity: 1
     enabled: true
     scopes: [availabilityTest.id, insights.id]
-    evaluationFrequency: 'PT1M'
-    windowSize: 'PT5M'
+    evaluationFrequency: 'PT5M'
+    windowSize: 'PT15M'
     criteria: {
       'odata.type': 'Microsoft.Azure.Monitor.WebtestLocationAvailabilityCriteria'
       webTestId: availabilityTest.id

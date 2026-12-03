@@ -20,7 +20,10 @@ public sealed class DigestOptions
     /// <summary>The day the coach digest goes out.</summary>
     public DayOfWeek CoachDigestDay { get; set; } = DayOfWeek.Monday;
 
-    /// <summary>How often the worker checks whether a digest is due.</summary>
+    /// <summary>
+    /// After a failed run, how long until the next try. Otherwise the worker only touches
+    /// the database at startup and at the send hour, so a serverless database can pause.
+    /// </summary>
     [Range(1, 1440)]
-    public int CheckIntervalMinutes { get; set; } = 15;
+    public int RetryMinutes { get; set; } = 15;
 }
