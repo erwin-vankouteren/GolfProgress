@@ -11,8 +11,10 @@ param emailDomain = 'golfprogress.app'
 // Set once the domain is verified: it switches sending on.
 param emailSenderAddress = 'DoNotReply@golfprogress.app'
 param alertEmail = 'erwin.vankouteren@outlook.com'
-// Raise these to make older apps show "update required".
-param minimumVersions = { ios: '1.0.0', android: '1.0.0', web: '1.0.0' }
+// Raise these to make older apps show "update required". Android 1.2.1 is the first with
+// subscriptions done right; older ones can't subscribe, or can't reach Coaching to
+// cancel it (raised 2026-12-03).
+param minimumVersions = { ios: '1.0.0', android: '1.2.1', web: '1.0.0' }
 // Google Play subscriptions (docs/payments.md → "Setup outside the code"): the push
 // subscription play-push-production on the topic play-notifications. The API's service
 // account key is in the production Key Vault as google-play-service-account.
