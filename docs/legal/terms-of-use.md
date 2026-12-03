@@ -5,7 +5,7 @@
   policy. Update "Last updated" with every change.
 -->
 
-_Last updated: 6 November 2026_
+_Last updated: 3 December 2026_
 
 These terms apply when you use GolfProgress, on the web or in the iOS and Android apps.
 By creating an account you agree to them.
@@ -18,12 +18,39 @@ practice, not professional coaching or medical advice.
 
 The service may change, be unavailable at times, or lose data despite our care.
 
-## Price
+## Price and subscriptions
 
-GolfProgress is free during its launch period. We may later offer paid features or a
-subscription. If we do, we'll tell you in the app at least 30 days beforehand, you'll
-only ever pay if you choose to subscribe, and you'll keep access to the rounds and other
-data you've entered.
+**Free trial.** A new account can use everything, coaching included, free for 30 days. We
+don't ask for payment details for the trial. Accounts created during the free launch
+period get at least 30 days' notice in the app before their free period ends.
+
+**Subscription.** After the trial, logging, editing and deleting rounds, reflections and
+practice, and creating monthly reviews, need a subscription: **€2.99 a month** or **€29 a
+year**. **Coaching** is an add-on for golfers, on top of the subscription and for the same
+period: **€1.99 a month** or **€19 a year**. It lets you invite coaches and work with
+them in the app. Coaches don't pay to coach someone. Prices include VAT.
+
+**Without a subscription**, once the trial has ended, your account is read-only. You can
+still sign in, see everything you've entered, change your profile and delete your account.
+Your coaches' access is paused, and picks up again when you have Coaching. Nothing you
+entered is lost.
+
+**Paying and renewing.** You subscribe on the web, where Stripe takes the payment, or in
+the Android app, where Google Play does, under Google Play's terms. A subscription renews
+automatically at the end of each month or year, at the price then in force, until you
+cancel it. If a price goes up, we tell you at least 30 days before it applies to you, so
+you can cancel first.
+
+**Cancelling.** You can cancel at any time: on the web in Profile → Manage subscription,
+and for a subscription from the Android app in Google Play's subscriptions. It stops
+renewing and lasts until the end of the period you've paid for. We don't refund the rest
+of a period, unless the law requires it. Deleting your account cancels your subscription:
+one from the web ends straight away, one from Google Play at the end of its period.
+
+**Right of withdrawal.** As a consumer in the EU you normally have 14 days to withdraw
+from a purchase. When you subscribe on the web, you ask us to start your subscription
+straight away and agree that you thereby give up that right. For a subscription bought
+in Google Play, Google's refund policies apply.
 
 ## Your account
 

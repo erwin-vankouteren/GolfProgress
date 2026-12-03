@@ -7,7 +7,7 @@
   updated" with every change.
 -->
 
-_Last updated: 6 November 2026_
+_Last updated: 3 December 2026_
 
 GolfProgress helps you see your progress at golf beyond the score. This policy explains
 what we store, why, how long we keep it, and how you can see, change or delete it.
@@ -28,6 +28,7 @@ Netherlands ("we", "us"). Contact us about privacy at service@golfprogress.app.
 | Your reflections and practice sessions | Ratings, what worked, what to change; practice type, duration, venue, goal, tags, notes | To include them in your Habits score and show them back to you |
 | Coach invitations | The email address you enter for your coach, what you chose to share, when it was sent and answered, and a hash of the link's token | To send the invitation, and let the invited person accept or decline it |
 | Your coaches and students | Who coaches whom, what is shared, and when that started and ended | To show a coach only what the golfer chose to share |
+| Your subscription | Whether you subscribed on the web or in Google Play, the plan and period, whether it's active, when it renews or ends, and the reference Stripe or Google Play gave it (a customer and subscription id, or a purchase token). Never your card or bank details | To know what you've paid for, and give you access to it |
 | Sign-in sessions | A hash of each device's sign-in token, and when it expires | To keep you signed in, and to sign you out everywhere when you change or reset your password or delete your account |
 | Password reset links | A hash of the link's token, valid for 30 minutes | To let you reset a forgotten password |
 | An activity log | That a round was logged or a score computed, with dates and ids, never your notes or reflections | To understand and fix problems, and to protect the service |
@@ -39,7 +40,8 @@ apps and websites. The apps use no advertising or analytics SDKs.
 
 **Legal basis** (if you are in the EU or UK): we process your account, rounds,
 reflections and practice, and share them with a coach you invite, to provide the service
-you signed up for (performance of a contract). We keep logs and the activity log because
+you signed up for (performance of a contract). The same goes for your subscription; the
+records of payments are also kept because tax law requires it (legal obligation). We keep logs and the activity log because
 we have a legitimate interest in keeping the service secure and working. We process the
 email address of someone you invite as a coach because you and we have a legitimate
 interest in delivering your invitation.
@@ -85,6 +87,19 @@ account; ask us at service@golfprogress.app if you want it removed sooner.
 
 They process the data only on our behalf, and store it in the EU.
 
+**Payments** go through two payment providers, who receive your payment details directly:
+we never see your card or bank details.
+
+- **Stripe** (Stripe Payments Europe, Limited, Ireland) takes payments on the web. It
+  receives your email address and name from us, and your payment details and billing
+  address from you at checkout, and keeps the invoices. Stripe is itself responsible for
+  some of this, for example to prevent fraud and to meet its legal obligations as a
+  payment provider, and may process data outside the EU under the safeguards in its
+  [privacy policy](https://stripe.com/privacy).
+- **Google Play** sells subscriptions in the Android app. Google is the seller there and
+  handles the payment under its own [privacy policy](https://policies.google.com/privacy).
+  We receive only the purchase and its status, not your payment details.
+
 ## How long we keep it
 
 - Your account and everything in it: until you delete your account.
@@ -93,6 +108,8 @@ They process the data only on our behalf, and store it in the EU.
 - Password reset links: they stop working after 30 minutes or when used.
 - Coach invitations: their links stop working after 7 days or when used; the invitation
   itself stays until the golfer's account is deleted, or the invited person's.
+- Invoices and payment records for subscriptions on the web: 7 years, at Stripe, as Dutch
+  tax law requires, also after you delete your account.
 - Technical logs: 90 days.
 - Crash and error reports: up to 90 days.
 - Database backups: 35 days, and a few longer-term copies (weekly for 5 weeks, monthly for
@@ -105,9 +122,11 @@ You can delete your account at any time in the app: **Profile → Delete account
 for your password, then delete, in one go, your account, rounds and their scores and
 micro-wins, reflections, practice sessions, baselines and reviews, the activity log, your
 password reset links, your coach invitations, invitations sent to your address, your links
-to coaches and students, and every sign-in session, which signs out every device. Your
-coaches lose access at once. Nothing that identifies you is kept, except in backups until
-they are overwritten.
+to coaches and students, your subscription records, and every sign-in session, which signs
+out every device. Your coaches lose access at once. A subscription is cancelled first: one
+from the web ends straight away, one from Google Play stops renewing. Nothing that
+identifies you is kept, except in backups until they are overwritten, and the invoices
+Stripe keeps for the tax authorities.
 
 If you coach someone, what you wrote for them, such as feedback and practice goals, stays
 with them without your name, as it's part of their record.
