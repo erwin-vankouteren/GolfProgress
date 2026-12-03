@@ -5,6 +5,7 @@ using GolfProgress.Domain.Enums;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using System.Net;
 using System.Net.Http.Json;
@@ -22,11 +23,14 @@ public sealed class GooglePlaySubscriptionTests : IAsyncLifetime
     private const string Password = "Correct-horse-1";
     private const string PushToken = "Bearer signed-by-google";
 
-    private readonly ApiFactory _base = new();
+    private readonly OtherRequestInsertsFirst _race = new();
+    private readonly ApiFactory _base;
     private readonly FakePlay _play = new();
     private WebApplicationFactory<Program> _factory = null!;
     private readonly Guid _annId = Guid.NewGuid();
     private readonly Guid _bobId = Guid.NewGuid();
+
+    public GooglePlaySubscriptionTests() => _base = new ApiFactory(_race);
 
     public async Task InitializeAsync()
     {
@@ -78,6 +82,27 @@ public sealed class GooglePlaySubscriptionTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.NoContent, (await RecordAsync("tok_premium")).StatusCode);
         Assert.Single(_play.Acknowledged);
         await _base.WithDbAsync(async db => Assert.Equal(1, await db.Subscriptions.CountAsync()));
+    }
+
+    [Fact]
+    public async Task WhenTheNotificationRecordsThePurchaseFirst_TheAppsCallStillSucceeds()
+    {
+        // Seen on staging: the notification and the app's call arrive within a second, and
+        // the other one inserts the row between this one's read and its save.
+        _play.Purchases["tok_premium"] = Purchase("premium", "monthly", _annId);
+        _race.Before = () => _base.WithDbAsync(async db =>
+        {
+            db.Subscriptions.Add(Row(_annId, SubscriptionSource.GooglePlay, "tok_premium", SubscriptionProduct.Premium));
+            await db.SaveChangesAsync();
+        });
+
+        Assert.Equal(HttpStatusCode.NoContent, (await RecordAsync("tok_premium")).StatusCode);
+
+        Assert.True(_race.Raced);
+        await _base.WithDbAsync(async db => Assert.Equal(1, await db.Subscriptions.CountAsync()));
+        Assert.Equal([("premium", "tok_premium")], _play.Acknowledged);
+        var me = await Ann().GetFromJsonAsync<JsonElement>("/me");
+        Assert.Equal("Subscribed", me.GetProperty("plan").GetString());
     }
 
     [Fact]
@@ -315,6 +340,31 @@ public sealed class GooglePlaySubscriptionTests : IAsyncLifetime
         CreatedAt = DateTimeOffset.UtcNow,
         UpdatedAt = DateTimeOffset.UtcNow,
     };
+
+    /// <summary>
+    /// Another request recording the same purchase at the same moment: the first time a new
+    /// subscription row is saved, it inserts the row itself (<see cref="Before"/>), and the
+    /// save then fails as the unique index on Source, ExternalId and Product makes it fail
+    /// on SQL Server (the in-memory database has no unique indexes).
+    /// </summary>
+    private sealed class OtherRequestInsertsFirst : SaveChangesInterceptor
+    {
+        public Func<Task>? Before { get; set; }
+        public bool Raced { get; private set; }
+
+        public override async ValueTask<InterceptionResult<int>> SavingChangesAsync(
+            DbContextEventData eventData, InterceptionResult<int> result, CancellationToken ct = default)
+        {
+            if (Before is { } before && eventData.Context!.ChangeTracker.Entries<Subscription>().Any(e => e.State == EntityState.Added))
+            {
+                Before = null;
+                await before();
+                Raced = true;
+                throw new DbUpdateException("Cannot insert duplicate key row in object 'dbo.Subscriptions'.");
+            }
+            return await base.SavingChangesAsync(eventData, result, ct);
+        }
+    }
 
     /// <summary>The Play Developer API in memory.</summary>
     private sealed class FakePlay : IGooglePlayGateway

@@ -120,12 +120,14 @@ public sealed class GooglePlaySubscriptions
         foreach (var row in rows) await _play.CancelAsync(ProductIdOf(row.Product), row.ExternalId, ct);
     }
 
-    private async Task<PlayPurchaseOutcome> ApplyAsync(Guid userId, string purchaseToken, PlayPurchase purchase, CancellationToken ct)
+    private async Task<PlayPurchaseOutcome> ApplyAsync(
+        Guid userId, string purchaseToken, PlayPurchase purchase, CancellationToken ct, bool retried = false)
     {
         var (product, period) = ProductOf(purchase)!.Value;
         var now = DateTimeOffset.UtcNow;
         var status = StatusOf(purchase, now);
         var row = await RowAsync(purchaseToken, ct);
+        var inserting = row is null;
 
         if (row is null)
         {
@@ -163,7 +165,21 @@ public sealed class GooglePlaySubscriptions
         }
 
         // Saved first: if acknowledging fails, the next notification or the app's retry does it.
-        await _db.SaveChangesAsync(ct);
+        try
+        {
+            await _db.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException) when (inserting && !retried)
+        {
+            // Play's notification and the app's call arrive within a second of each other, and
+            // the other one inserted this purchase's row first (the index on Source, ExternalId
+            // and Product is unique). Read it again: this time it updates that row, with the
+            // purchase as Play has it now, acknowledged by the other request perhaps. Once
+            // only, so any other failure still surfaces.
+            _db.ChangeTracker.Clear();
+            var current = await _play.GetSubscriptionAsync(purchaseToken, ct) ?? purchase;
+            return await ApplyAsync(userId, purchaseToken, current, ct, retried: true);
+        }
         if (!purchase.Acknowledged && row.GivesAccess) await _play.AcknowledgeAsync(ProductIdOf(product), purchaseToken, ct);
         return PlayPurchaseOutcome.Recorded;
     }
