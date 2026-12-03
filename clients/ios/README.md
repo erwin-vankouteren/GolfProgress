@@ -9,9 +9,9 @@ The features arrive in M2.
 
 Swift and SwiftUI, for iOS 17 and later. Tests with XCTest / Swift Testing and XCUITest.
 
-Building needs a Mac with Xcode. CI builds on GitHub's macOS runners, but only for
-changes that affect the iOS client (`.github/workflows/ios.yml`), because those runners
-cost 10x Linux minutes.
+Building needs a Mac with Xcode. `.github/workflows/ios.yml` builds on GitHub's macOS
+runners, but isn't part of CI while nobody works on iOS (those runners cost 10x Linux
+minutes): run it by hand from the Actions tab.
 
 Full details: [`docs/architecture.md`](../../docs/architecture.md) → "Client architecture".
 Screens: [`docs/clients/ux-design.md`](../../docs/clients/ux-design.md).
@@ -67,7 +67,7 @@ those libraries the link step fails.
   app returns to Welcome.
 - **Sign out:** deletes the Keychain item, then calls `/auth/logout` to revoke the token.
 
-**CI** (`.github/workflows/ios.yml`) generates the project, lints, and runs the tests on
+**The iOS workflow** (`.github/workflows/ios.yml`, started by hand) generates the project, lints, and runs the tests on
 an available iPhone simulator, then prints how many tests ran.
 
 ## API client: `Packages/GolfProgressAPI`

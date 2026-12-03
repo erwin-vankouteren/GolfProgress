@@ -1,10 +1,9 @@
 name: iOS
 
-# Builds and tests the iOS client. macOS runners bill 10x Linux minutes, so ci.yml calls
-# this only when the iOS client or the API spec changes (#59, #64); it can also be run
-# by hand from the Actions tab.
+# Builds and tests the iOS client. Not part of CI while nobody works on the iOS client:
+# macOS runners bill 10x Linux minutes and can wait a long time for a machine. Run it by
+# hand from the Actions tab before picking iOS up again (#59, #64).
 on:
-  workflow_call:
   workflow_dispatch:
 
 permissions:
