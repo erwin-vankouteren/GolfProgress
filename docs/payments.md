@@ -184,6 +184,13 @@ everyone is in the launch period: `plan` is `Trial` and `trialEndsAt` is null.
    - `googlePlay` in `infra/<environment>.bicepparam`: `{ pushAudience, pushServiceAccount }`,
      the push subscription's audience and service account. Set it only after the key is in
      Key Vault: the settings refer to it.
+
+   As set up on 2026-12-03, in the Google Cloud project `golfprogress-release` (the release
+   uploads' project): service accounts `golfprogress-api-play` (the API's, with a key) and
+   `play-push` (signs the pushes, no key); topic `play-notifications`; push subscriptions
+   `play-push-staging` and `play-push-production`. Subscriptions `premium` and `coaching`
+   in Play Console, with the Netherlands' prices set including VAT: a price entered for
+   all countries is taken as before VAT, and Play adds each country's VAT to it.
 3. **OSS VAT registration** with the Belastingdienst, before the first EU sale outside the
    Netherlands.
 

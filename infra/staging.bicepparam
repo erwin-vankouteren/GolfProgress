@@ -17,3 +17,10 @@ param stripePrices = {
 // Subscriptions started on staging, to try the trial, read-only and subscribing there:
 // accounts from before have their trial end 30 days later (docs/payments.md).
 param paymentsLaunchDate = '2026-11-01T00:00:00Z'
+// Google Play subscriptions (docs/payments.md → "Setup outside the code"): the push
+// subscription play-push-staging on the topic play-notifications. The API's service
+// account key is in the staging Key Vault as google-play-service-account.
+param googlePlay = {
+  pushAudience: 'https://api.staging.genics.nl/webhooks/google-play'
+  pushServiceAccount: 'play-push@golfprogress-release.iam.gserviceaccount.com'
+}
