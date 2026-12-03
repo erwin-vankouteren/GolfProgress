@@ -5,10 +5,11 @@ name: Android release
 # started by hand. Once tested there, it's promoted to production in Play Console (#125).
 # Setup, secrets and variables: docs/clients/android-release.md.
 #
-# Started by hand with "staging", it builds against the staging API instead and uploads to
-# internal app sharing: a link to install it that leaves the testing track alone. That's
-# how to try subscribing (docs/payments.md): Play only bills builds it distributed, and
-# production stays in its free launch period until Payments__LaunchDate is set.
+# Started by hand with "staging", it builds against the staging API instead, still to the
+# internal testing track, until the next tag puts a production build back. That's how to
+# try subscribing (docs/payments.md): Play only bills builds it distributed, and
+# production stays in its free launch period until Payments__LaunchDate is set. (Internal
+# app sharing would leave the track alone, but Play refused its uploads: TOS_NOT_ACCEPTED.)
 on:
   push:
     tags: ["android-v*"]
@@ -101,7 +102,6 @@ jobs:
             -PsentryDsn="$SENTRY_DSN"
 
       - name: Upload to the internal testing track
-        if: inputs.api != 'staging'
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
@@ -111,25 +111,8 @@ jobs:
           mappingFile: clients/android/app/build/outputs/mapping/release/mapping.txt
           track: internal
           status: completed
-
-      - name: Upload to internal app sharing (staging)
-        id: sharing
-        if: inputs.api == 'staging'
-        uses: r0adkll/upload-google-play@v1
-        with:
-          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: com.golfprogress.app
-          releaseFiles: clients/android/app/build/outputs/bundle/release/app-release.aab
-          track: internalsharing
-
-      - name: The link to install it
-        if: inputs.api == 'staging'
-        env:
-          LINK: ${{ steps.sharing.outputs.internalSharingDownloadUrl }}
-        run: |
-          echo "Install link (staging build): $LINK"
-          echo "### Staging build: open this link on the phone to install it" >> "$GITHUB_STEP_SUMMARY"
-          echo "$LINK" >> "$GITHUB_STEP_SUMMARY"
+          # Named in Play Console's release list, so a staging build stands out.
+          releaseName: ${{ inputs.api == 'staging' && 'Staging build (staging API)' || '' }}
 
       - name: Keep the mapping file
         uses: actions/upload-artifact@v6
