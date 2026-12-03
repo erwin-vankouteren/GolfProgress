@@ -70,7 +70,9 @@ jobs:
 
       # versionCode: this workflow's run number plus 100, so every upload is higher than the
       # last, and than the first upload by hand (versionCode 1).
-      # versionName: the tag without "android-v", or the run number when started by hand.
+      # versionName: the tag without "android-v". Started by hand: the latest tag's, then which
+      # API and the run number, e.g. 1.2.0-staging.7. The app compares only the numbers before
+      # the "-", so the API's minimum version (GET /client-config) doesn't turn it away.
       - name: Build the release bundle
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -79,6 +81,7 @@ jobs:
           # Staging's address is the staging environment's STAGING_API_URL, which this
           # job's environment can't read.
           API_URL: ${{ inputs.api == 'staging' && 'https://api.staging.genics.nl' || vars.PLAY_API_URL }}
+          API_NAME: ${{ inputs.api }}
           PRIVACY_POLICY_URL: ${{ vars.PRIVACY_POLICY_URL }}
           TERMS_URL: ${{ vars.TERMS_URL }}
           # Crash reporting (#119): the DSN turns it on, and with the token Sentry's plugin
@@ -91,7 +94,12 @@ jobs:
           case "$API_URL" in https://*) ;; *) echo "::error::Set PLAY_API_URL to the production API's https:// address."; exit 1;; esac
           # Play rejects an app without a privacy policy, and the app links to both.
           test -n "$PRIVACY_POLICY_URL" -a -n "$TERMS_URL" || { echo "::error::Set the PRIVACY_POLICY_URL and TERMS_URL variables."; exit 1; }
-          if [[ "$GITHUB_REF" == refs/tags/android-v* ]]; then name="${GITHUB_REF#refs/tags/android-v}"; else name="0.0.${{ github.run_number }}"; fi
+          if [[ "$GITHUB_REF" == refs/tags/android-v* ]]; then
+            name="${GITHUB_REF#refs/tags/android-v}"
+          else
+            latest=$(git ls-remote --tags --refs origin 'android-v*' | sed 's#.*refs/tags/android-v##' | sort -V | tail -1)
+            name="${latest:-1.0.0}-${API_NAME:-production}.${{ github.run_number }}"
+          fi
           if [ -z "$SENTRY_AUTH_TOKEN" ]; then unset SENTRY_AUTH_TOKEN; test -z "$SENTRY_DSN" || echo "::warning::No SENTRY_AUTH_TOKEN secret: crash reports will show obfuscated stack traces."; fi
           ./gradlew :app:bundleRelease \
             -PversionCode=$(( ${{ github.run_number }} + 100 )) \
