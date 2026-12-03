@@ -1,23 +1,22 @@
 #!/usr/bin/env bash
 # Decides which CI areas a change touches (#59).
 #
-#   changed-areas.sh BASE HEAD    -> prints api=true|false, web=..., android=..., ios=...
+#   changed-areas.sh BASE HEAD    -> prints api=true|false, web=..., android=..., design=...
 #   changed-areas.sh --all        -> every area true (manual runs, new branches)
 #
 # Each line is a GitHub Actions output (key=value). An area runs when any changed file
 # matches its patterns. Shared inputs run every area that depends on them: the OpenAPI
-# spec and the design tokens feed all three clients, and the CI workflow itself runs
+# spec and the design tokens feed the clients, and the CI workflow itself runs
 # everything.
 set -euo pipefail
 
-areas=(api web android ios design)
+areas=(api web android design)
 
 # Extended regexes over repository-relative paths.
 declare -A patterns=(
   [api]='^(src/|tests/|api/|\.config/dotnet-tools\.json$|global\.json$|GolfProgress\.sln$|\.github/workflows/api\.yml$)'
   [web]='^(clients/web/|design/|api/openapi\.json$|\.github/workflows/web\.yml$)'
   [android]='^(clients/android/|design/|api/openapi\.json$|\.github/workflows/android\.yml$)'
-  [ios]='^(clients/ios/|design/|api/openapi\.json$|\.github/workflows/ios\.yml$)'
   [design]='^(design/|clients/web/src/theme/tokens\.|clients/ios/GolfProgress/DesignSystem/DesignTokens\.swift$|clients/android/app/src/main/kotlin/com/golfprogress/app/ui/theme/DesignTokens\.kt$|\.github/workflows/design\.yml$)'
 )
 

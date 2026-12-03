@@ -87,11 +87,15 @@ That check is the one to require before merging (#59).
 | API (`api.yml`) | `src/`, `tests/`, `api/`, the .NET tool and SDK pins | ubuntu |
 | Web (`web.yml`) | `clients/web/`, `api/openapi.json`, `design/` | ubuntu |
 | Android (`android.yml`) | `clients/android/`, `api/openapi.json`, `design/` | ubuntu |
-| iOS (`ios.yml`) | `clients/ios/`, `api/openapi.json`, `design/` | macOS |
 | Design (`design.yml`) | `design/` and the generated token files: contrast and drift check | ubuntu |
 
 Changing the CI setup itself, or `.gitattributes`, runs every area. Documentation-only
 changes run none, and still get a passing **CI result**.
+
+The iOS client's workflow (`ios.yml`, on macOS) is not part of CI while nobody works on
+iOS: macOS runners bill 10x Linux minutes and can wait a long time for a machine. Run it
+by hand from the Actions tab before picking iOS up again; its check that the iOS
+package's copy of `api/openapi.json` matches will show what drifted meanwhile.
 
 ## The API contract
 

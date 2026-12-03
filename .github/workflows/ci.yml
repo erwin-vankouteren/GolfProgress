@@ -33,7 +33,6 @@ jobs:
       api: ${{ steps.areas.outputs.api }}
       web: ${{ steps.areas.outputs.web }}
       android: ${{ steps.areas.outputs.android }}
-      ios: ${{ steps.areas.outputs.ios }}
       design: ${{ steps.areas.outputs.design }}
 
     steps:
@@ -74,12 +73,6 @@ jobs:
     if: needs.changes.outputs.android == 'true'
     uses: ./.github/workflows/android.yml
 
-  ios:
-    name: iOS
-    needs: changes
-    if: needs.changes.outputs.ios == 'true'
-    uses: ./.github/workflows/ios.yml
-
   design:
     name: Design
     needs: changes
@@ -88,7 +81,7 @@ jobs:
 
   result:
     name: CI result
-    needs: [changes, api, web, android, ios, design]
+    needs: [changes, api, web, android, design]
     # Always runs, so there is always a status to require. Areas that didn't need to
     # run count as passed; anything that failed or was cancelled fails the result.
     if: always()
