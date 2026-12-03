@@ -117,11 +117,11 @@ Every chart has a text alternative (a summary sentence or a table) for screen re
 | Change password | Current and new password | `POST /me/password` |
 | Sign out | Ends this session | `POST /auth/logout` |
 | Delete account | Explains what is deleted, asks for the password, then deletes everything | `DELETE /me` |
-| About | Version, privacy policy, terms | – |
+| About | Version, help (the user guide at `/help`, in the app's language), privacy policy, terms | – |
 
-### Coaching (planned, M5)
+### Coaching (M5)
 
-Coaches, feedback threads, a Students section for coaches and practice goals:
+Coaches, feedback threads, a Students section for coaches and practice goals, on the web and Android:
 [`../coach-access.md`](../coach-access.md) → "Screens".
 
 Planned for M6: junior sign-up with a parent's consent, the parent's screens, and belts and exams for

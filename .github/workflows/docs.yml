@@ -1,0 +1,40 @@
+name: Docs
+
+# Builds the documentation site (docs/, VitePress): the full local site and the public user
+# guide that the web deploy publishes at golfprogress.app/help. Both builds fail on a link
+# to a page that doesn't exist. Called by ci.yml when docs/ changes; can also be run by hand.
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: docs
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: clients/web/.nvmrc
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Build the public user guide
+        run: npm run build:public
+
+      - name: Build the full site
+        run: npm run build

@@ -15,14 +15,15 @@ clients. How the parts fit together is described in
 | [`src/`](src/) | The API: ASP.NET Core 8 (`GolfProgress.Api`, `.Domain`, `.Infrastructure`) | In use |
 | [`tests/`](tests/) | API tests | In use |
 | [`api/`](api/) | The OpenAPI spec all clients are generated from | In use |
-| [`clients/web/`](clients/web/) | Web app: React + TypeScript | Not started (#75) |
-| [`clients/ios/`](clients/ios/) | iOS app: Swift + SwiftUI | Not started (#76) |
-| [`clients/android/`](clients/android/) | Android app: Kotlin + Jetpack Compose | Not started (#77) |
-| [`design/`](design/) | Design tokens shared by the clients | Not started (#73) |
+| [`clients/web/`](clients/web/) | Web app: React + TypeScript | Live at [golfprogress.app](https://golfprogress.app) |
+| [`clients/android/`](clients/android/) | Android app: Kotlin + Jetpack Compose | Live on Google Play |
+| [`clients/ios/`](clients/ios/) | iOS app: Swift + SwiftUI | Paused: not in CI, not released (#76) |
+| [`design/`](design/) | Design tokens shared by the clients | In use |
 | [`db/`](db/) | Database scripts and access model | In use |
-| [`docs/`](docs/) | Architecture, UX design and deployment | In use |
+| [`docs/`](docs/) | The documentation site: technical docs, the user guide (public at [golfprogress.app/help](https://golfprogress.app/help)) and marketing | In use |
+| [`infra/`](infra/) | Azure infrastructure (Bicep) for staging and production, described in [`docs/deployment.md`](docs/deployment.md) | In use |
 
-Each folder has its own README with how to build and run that part.
+Each code folder has its own README with how to build and run that part.
 
 ## Getting started with the API
 
@@ -45,15 +46,29 @@ dotnet test                                    # the full test suite
 
 ## Documentation
 
+All documentation is one site, built with VitePress from the Markdown in [`docs/`](docs/):
+
+```powershell
+cd docs
+npm install
+npm run dev          # the whole site, at http://localhost:5173
+```
+
+It holds the technical documentation, the user guide in English and Dutch (the web deploy
+publishes it at [golfprogress.app/help](https://golfprogress.app/help)) and the marketing
+plan. Start with:
+
 - [`docs/architecture.md`](docs/architecture.md): the system, the decisions behind it, and the delivery phases.
 - [`docs/clients/ux-design.md`](docs/clients/ux-design.md): screens and navigation for the clients.
-- [`docs/deployment.md`](docs/deployment.md): settings and secrets for deployed environments.
+- [`docs/deployment.md`](docs/deployment.md): environments, settings, secrets, deploys and costs.
+- [`docs/coach-access.md`](docs/coach-access.md) and [`docs/payments.md`](docs/payments.md): coaching, and subscriptions.
+- [`docs/guide/`](docs/guide/): the user guide.
 - [`db/README.md`](db/README.md): database access, migrations and password rotation.
 
 ## Working on the code
 
 - Work is tracked in [GitHub issues](https://github.com/erwin-vankouteren/GolfProgress/issues),
-  grouped into epics and milestones (M1 Foundation → M4 Launch), with an `area:` label per part.
+  grouped into epics and milestones (M1 Foundation to M7 Payments; see `docs/architecture.md` → "Delivery phases"), with an `area:` label per part.
 - Every change goes through a pull request from a branch. The **CI result** check must
   pass before merging (CI runs only the areas a change touches; see `docs/architecture.md`),
   and pull requests are merged with **rebase and merge**.

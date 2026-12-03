@@ -85,6 +85,7 @@ describe("session restore", () => {
     expect(router.state.location.pathname).toBe("/welcome");
     expect(screen.getByRole("link", { name: "Create account" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Sign in" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "How GolfProgress works" })).toHaveAttribute("href", "/help/");
   });
 
   it("signs straight back in from the refresh cookie", async () => {

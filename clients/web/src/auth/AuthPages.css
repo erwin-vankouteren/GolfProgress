@@ -88,3 +88,8 @@
   margin: var(--space-sm) 0 0;
   color: var(--color-text-secondary);
 }
+
+.auth-help {
+  margin: 0;
+  text-align: center;
+}

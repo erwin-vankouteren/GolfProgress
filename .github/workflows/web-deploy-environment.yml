@@ -93,6 +93,14 @@ jobs:
           npx --yes @sentry/cli@3.8.0 sourcemaps inject dist
           npx --yes @sentry/cli@3.8.0 sourcemaps upload --release "$SENTRY_RELEASE" dist
 
+      # The user guide (docs/guide, VitePress), open to everyone at /help.
+      - name: Build the user guide into /help
+        working-directory: docs
+        run: |
+          npm ci
+          npm run build:public -- --outDir "$GITHUB_WORKSPACE/clients/web/dist/help"
+          test -f "$GITHUB_WORKSPACE/clients/web/dist/help/index.html"
+
       # Never served: they'd publish the source.
       - name: Remove the source maps
         run: find dist -name '*.map' -delete

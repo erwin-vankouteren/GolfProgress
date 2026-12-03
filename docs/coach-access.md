@@ -2,13 +2,15 @@
 
 Golfers invite their coach or golf pro, who then follows their rounds, practice and
 reflections, gives feedback on them, and sets practice goals. For juniors, coaches also set
-belt exams ([`junior-belts.md`](junior-belts.md)). The work is planned for
-milestone **M5 Coaching**, after the public launch, for adult golfers; juniors follow in
-**M6 Juniors**. Inviting and managing coaches is built on the API, web and Android, the
-Students list on the API and web, and the student overview and a student's rounds and practice on the API and web, and
-feedback threads on the API and web, the golfer's side of them on Android, and "New from your coach" on the API, web and Android, and practice goals with "Did it work?" on the API and web, and the golfer's side of them on Android; the rest isn't yet. On the web, a student's rounds and practice are the golfer's own screens,
-read-only: a student scope (`clients/web/src/api/studentScope.ts`) points their queries at
-the coach's routes and leaves out every action.
+belt exams ([`junior-belts.md`](junior-belts.md)). Milestone **M5 Coaching** built it for
+adult golfers, on the API, web and Android: inviting and managing coaches, the coach's
+Students list and student overview, feedback threads, "New from your coach", practice
+goals with "Did it work?", and the email digests. Since payments launched (M7) it needs
+the golfer's Coaching add-on ([`payments.md`](payments.md)). Juniors follow in **M6
+Juniors**. A student's rounds and practice are the golfer's own screens, read-only: on the
+web a student scope (`clients/web/src/api/studentScope.ts`) points their queries at the
+coach's routes and leaves out every action. For users it's explained in the guide:
+[`guide/coaching.md`](guide/coaching.md) and [`guide/for-coaches.md`](guide/for-coaches.md).
 
 Background: the product overview (`docs/golfprogress-overview.pdf`, "Coming next").
 The rest of the system is in [`architecture.md`](architecture.md), and the existing screens

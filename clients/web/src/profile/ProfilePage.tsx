@@ -8,6 +8,7 @@ import { useMe } from "../api/queries";
 import { useApi } from "../app/ApiContext";
 import { CoachesSection } from "../coaching/CoachesSection";
 import { ConfirmDialog } from "../common/ConfirmDialog";
+import { helpUrl } from "../common/help";
 import { LoadError, Skeleton, useOnline } from "../common/states";
 import { choiceOf, type LanguageChoice } from "../i18n/language";
 import { messages, type PlainMessage } from "../i18n/messages";
@@ -531,29 +532,33 @@ function DeleteAccount() {
 function AboutSection() {
   const privacy = import.meta.env.VITE_PRIVACY_POLICY_URL;
   const terms = import.meta.env.VITE_TERMS_URL;
+  const intl = useIntl();
   return (
     <Section title={messages.about}>
       <p>
         <FormattedMessage {...messages.appVersion} values={{ version: __APP_VERSION__ }} />
       </p>
-      {(privacy || terms) && (
-        <ul className="about-links">
-          {privacy && (
-            <li>
-              <a href={privacy} target="_blank" rel="noreferrer">
-                <FormattedMessage {...messages.privacyPolicy} />
-              </a>
-            </li>
-          )}
-          {terms && (
-            <li>
-              <a href={terms} target="_blank" rel="noreferrer">
-                <FormattedMessage {...messages.termsOfUse} />
-              </a>
-            </li>
-          )}
-        </ul>
-      )}
+      <ul className="about-links">
+        <li>
+          <a href={helpUrl(intl.locale)} target="_blank" rel="noreferrer">
+            <FormattedMessage {...messages.help} />
+          </a>
+        </li>
+        {privacy && (
+          <li>
+            <a href={privacy} target="_blank" rel="noreferrer">
+              <FormattedMessage {...messages.privacyPolicy} />
+            </a>
+          </li>
+        )}
+        {terms && (
+          <li>
+            <a href={terms} target="_blank" rel="noreferrer">
+              <FormattedMessage {...messages.termsOfUse} />
+            </a>
+          </li>
+        )}
+      </ul>
     </Section>
   );
 }
