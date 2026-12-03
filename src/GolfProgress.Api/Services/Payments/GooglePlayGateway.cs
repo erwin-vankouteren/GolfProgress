@@ -106,10 +106,23 @@ public sealed class GooglePlayGateway : IGooglePlayGateway
             LinkedPurchaseToken: purchase.LinkedPurchaseToken);
     }
 
-    public async Task AcknowledgeAsync(string productId, string purchaseToken, CancellationToken ct) =>
-        await Purchases.Subscriptions
-            .Acknowledge(new SubscriptionPurchasesAcknowledgeRequest(), _options.PackageName, productId, purchaseToken)
-            .ExecuteAsync(ct);
+    public async Task AcknowledgeAsync(string productId, string purchaseToken, CancellationToken ct)
+    {
+        try
+        {
+            await Purchases.Subscriptions
+                .Acknowledge(new SubscriptionPurchasesAcknowledgeRequest(), _options.PackageName, productId, purchaseToken)
+                .ExecuteAsync(ct);
+        }
+        catch (GoogleApiException e) when (e.HttpStatusCode == HttpStatusCode.Conflict)
+        {
+            // Play's notification and the app's call arrive within a second of each other, and
+            // both acknowledge: Play answers the second "already in the process of being
+            // acknowledged". The other call is doing it. Should it fail, the purchase is still
+            // unacknowledged, and the notification's retry or the app's next start sends it again.
+            _logger.LogInformation("Google Play purchase is being acknowledged by another request already");
+        }
+    }
 
     public async Task CancelAsync(string productId, string purchaseToken, CancellationToken ct)
     {
