@@ -17,6 +17,7 @@
 | The coach's email address, on an invitation (#183) | Typed in by the golfer | Yes, to the golfer who invites | Sending the invitation |
 | Coach links: who coaches whom, and what's shared | Invitations being accepted | Yes | The service itself |
 | Activity log (round logged, score computed; ids and dates only) | The API | Yes | App functionality, security |
+| Subscription (plan, period, status, renewal date; the Google Play purchase token or Stripe ids) | Subscribing in the app or on the web; Google Play and Stripe | Yes | Giving access to what was paid for |
 | Crash and error reports (app version, device model, OS, stack trace, request id) | Crash reporting (#119), see below | No: no user, account or install id is attached | Fixing crashes |
 
 ### Crash reports
@@ -77,6 +78,8 @@ than by the golfer's own invitation.
 | App activity → Other user-generated content (rounds, notes, reflections, practice, practice goals) | Yes | No | Required | App functionality |
 | Messages → Other in-app messages (feedback between a golfer and their coach) | Yes | No | Optional | App functionality |
 | App activity → App interactions (activity log) | Yes | No | Required | App functionality, Fraud prevention, security and compliance |
+| Financial info → Purchase history (the subscription, its status and renewal date) | Yes | No | Optional: only for someone who subscribes | App functionality, Account management |
+| Financial info → User payment info | No: Google Play takes the payment, and the app never sees card details | | | |
 | App info and performance → Crash logs | Yes | No | Required | App functionality (fixing crashes) |
 | App info and performance → Diagnostics | Yes | No | Required | App functionality |
 | Device or other IDs | No: the crash reports carry no install or device id | | | |
@@ -102,6 +105,7 @@ analytics or ads SDK.
 | Contact Info → Name | Yes | No | App Functionality |
 | User Content → Other User Content (rounds, notes, reflections, practice, practice goals, feedback messages) | Yes | No | App Functionality |
 | Usage Data → Product Interaction (activity log) | Yes | No | App Functionality |
+| Purchases → Purchase History (the subscription), once iOS sells subscriptions | Yes | No | App Functionality |
 | Diagnostics → Crash Data | No | No | App Functionality |
 | Diagnostics → Performance Data | No | No | App Functionality |
 | Health & Fitness → Fitness | **Decide**, as for Google Play | No | App Functionality |
@@ -122,3 +126,7 @@ Profile → Delete account).
 - [x] Coaching: the data safety form above is entered in Play Console (submitted 2026-11-21,
       adding Other in-app messages for feedback).
 - [ ] Coaching on iOS: the App Privacy answers above are entered in App Store Connect.
+- [ ] Subscriptions: **Financial info → Purchase history** added to the data safety form in
+      Play Console (Policy → App content → Data safety) before payments launch.
+- [ ] Subscriptions: the Play listing shows **Contains in-app purchases** (Play adds it once
+      subscriptions are active; check Store presence → Main store listing).
