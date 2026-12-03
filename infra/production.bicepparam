@@ -20,3 +20,12 @@ param googlePlay = {
   pushAudience: 'https://api.golfprogress.app/webhooks/google-play'
   pushServiceAccount: 'play-push@golfprogress-release.iam.gserviceaccount.com'
 }
+// Stripe live prices (docs/payments.md → "Setup outside the code"). The secret key and
+// webhook secret are in the production Key Vault as stripe-secret-key and
+// stripe-webhook-secret: put them there before deploying this.
+param stripePrices = {
+  premiumMonth: 'price_1UeBzF0mE1am7zBuWO1NVnRf'
+  premiumYear: 'price_1UeC080mE1am7zBuDyKetWWJ'
+  coachingMonth: 'price_1UeC0Z0mE1am7zBuK8VZLGcX'
+  coachingYear: 'price_1UeC1G0mE1am7zBuKgvMgEJA'
+}
