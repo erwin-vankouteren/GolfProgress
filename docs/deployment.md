@@ -127,7 +127,7 @@ is right on a developer's machine; anywhere else a warning at startup says so.
 | `CoachInvitations__MaxPerDay` | 10 | Invitation emails a golfer can send a day |
 | `Digests__SendHourUtc` | 7 | The hour (UTC) the daily feedback digest (#240) and the weekly coach digest (#245) go out. Their links go to the reset page's origin: `/`, `/students` and `/profile` |
 | `Digests__CoachDigestDay` | `Monday` | The day the coach digest goes out |
-| `Digests__CheckIntervalMinutes` | 15 | How often the worker checks whether a digest is due |
+| `Digests__RetryMinutes` | 15 | After a failed run, how long until the worker tries again. Otherwise it only reads the database at startup and at the send hour, so staging's serverless database can pause |
 | `Digests__Enabled` | `true` | Turns the digests off, e.g. in tests. A `DigestRuns` row per digest and day makes sure each goes out once, however many instances run |
 
 In Azure, the Bicep sets the provider up (see "API"), in two passes, because a domain
@@ -169,8 +169,8 @@ same template (`infra/main.bicep`) and deployed by the same workflows:
 | Parameters | `infra/staging.bicepparam` | `infra/production.bicepparam` |
 | GitHub environment, variable prefix | `staging`, `STAGING_` | `production`, `PRODUCTION_` |
 | Deploys | after CI passes on `main` | the same commit, after staging, **once a reviewer approves** |
-| Database | serverless, pauses after an hour idle (the first request after that waits up to a minute) | Standard S0, always on |
-| Backups | point-in-time restore, 7 days | point-in-time restore, 35 days, geo-redundant; weekly backups kept 5 weeks, monthly for a year |
+| Database | serverless on the free offer, pauses after an hour idle (the first request after that waits up to a minute) | Standard S0, always on |
+| Backups | point-in-time restore, 7 days, in one region | point-in-time restore, 35 days, geo-redundant; weekly backups kept 5 weeks, monthly for a year |
 | Key Vault | soft delete, 7 days | soft delete, 90 days, purge protection |
 | Logs kept | 30 days | 90 days |
 | Alerts | none | email when the API stops answering, or returns more than 10 server errors in 5 minutes |
@@ -291,7 +291,7 @@ applies migrations, then deploys.
 | Key Vault | Holds `jwt-key` (and `email-connection-string`); the app's identity may read secrets and nothing else |
 | With `emailDomain` set (production): an Email Communication Service, its domain and `DoNotReply` sender, and a Communication Services resource | Data kept in Europe; no open or click tracking. See "Email" for the two passes |
 | Application Insights and a Log Analytics workspace | The API's logs, requests and exceptions; IP addresses are masked |
-| With `alertEmail` set (production): an action group, an availability test and two alerts | The test calls `apiUrl` + `/client-config` every 5 minutes from Amsterdam, London and Paris, and checks the certificate has a week left. "API down" fires when two locations fail; "API errors" on more than 10 `5xx` responses in 5 minutes |
+| With `alertEmail` set (production): an action group, an availability test and two alerts | The test calls `apiUrl` + `/client-config` every 15 minutes from Amsterdam and London, and checks the certificate has a week left. "API down" fires when both locations fail; "API errors" on more than 10 `5xx` responses in 5 minutes |
 
 The app settings it sets: `ASPNETCORE_ENVIRONMENT` (`Staging` or `Production`),
 `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`, `Jwt__Key` and `Email__ConnectionString` as
@@ -386,6 +386,37 @@ be deleted straight after checking it.
 Deploy it with `az deployment sub create -l westeurope -f infra/cost.bicep`; change the
 budget with `-p monthlyBudget=<euros>`. Azure reports costs about a day late, and the
 forecast needs a few days of a month before it means much.
+
+**What keeps it low:**
+
+- **Staging's database pauses when nobody uses it.** It's serverless and billed per
+  second while awake, so anything that reads it more often than once an hour keeps it
+  awake around the clock: about €9 a day instead of next to nothing. That happened from
+  21 November 2026, when the digest worker checked the database every 15 minutes. It now
+  reads it only at startup and at the send hour. Check that new background work does the
+  same. To see what wakes the database, look for `SQL` in Application Insights → Logs:
+  `dependencies | where type == 'SQL' | summarize count() by name`.
+- **Staging's database runs on Azure SQL's free offer:** the first 100,000 vCore
+  seconds of each month (about 40 hours awake) cost nothing, and past them it's billed as
+  usual instead of pausing. Its backups stay in one region.
+- **Production's availability test** runs every 15 minutes from two locations. Every
+  run is billed, so more locations or a shorter interval cost more: three locations
+  every 5 minutes cost about €15 a month.
+
+**Moving staging's database onto the free offer.** Only a new database can use the free
+offer, so the existing one is deleted and created again by the Bicep. Its data is lost:
+it's test data. Run this as a member of the SQL admin group:
+
+```powershell
+az sql db delete -g rg-golfprogress-staging -s golfprogress-sql-staging-ys5q2q -n GolfProgressDb --yes
+az deployment group create -g rg-golfprogress-staging -f infra/main.bicep -p infra/staging.bicepparam
+# The API's database user (db/README.md → "Managed identity", step 3):
+sqlcmd -S "tcp:golfprogress-sql-staging-ys5q2q.database.windows.net,1433" -d "GolfProgressDb" --authentication-method ActiveDirectoryDefault -N -l 60 -v AppIdentityName="golfprogress-api-staging" -i db/create-app-identity-user.sql
+```
+
+Then re-run the latest **API deploy** workflow so it applies the migrations to the empty
+database (Actions → the run → **Re-run all jobs**; approving production isn't needed).
+A subscription has at most 10 free databases.
 
 ## Deployment checklist
 
