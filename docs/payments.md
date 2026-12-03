@@ -203,9 +203,10 @@ everyone is in the launch period: `plan` is `Trial` and `trialEndsAt` is null.
 3. **Google Play Billing on Android.**
 4. **Coaching as an add-on:** pausing links, the add-on in both checkouts.
 5. **Legal and listings**, then **launch**: setting `Payments__LaunchDate` on the API's App Service, the date that starts the existing accounts'
-   30 days.
+   30 days. Production launched on 2026-12-04 (`paymentsLaunchDate` in
+   infra/production.bicepparam), before any account existed, so every trial runs 30 days
+   from sign-up.
 
 ## Open questions
 
-- **Launch date**, which starts the existing accounts' 30 days.
 - **Juniors** (M6): whether a parent pays, and how that fits the add-on.

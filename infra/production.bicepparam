@@ -29,3 +29,6 @@ param stripePrices = {
   coachingMonth: 'price_1UeC0Z0mE1am7zBuK8VZLGcX'
   coachingYear: 'price_1UeC1G0mE1am7zBuKgvMgEJA'
 }
+// Subscriptions start (docs/payments.md → "Existing accounts"): a trial ends 30 days after
+// sign-up, or after this date, whichever is later. Set on 2026-12-03, with no accounts yet.
+param paymentsLaunchDate = '2026-12-04T00:00:00Z'
