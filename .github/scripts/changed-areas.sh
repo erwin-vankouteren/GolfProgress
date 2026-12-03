@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Decides which CI areas a change touches (#59).
 #
-#   changed-areas.sh BASE HEAD    -> prints api=true|false, web=..., android=..., design=...
+#   changed-areas.sh BASE HEAD    -> prints api=true|false, web=..., android=..., design=..., docs=...
 #   changed-areas.sh --all        -> every area true (manual runs, new branches)
 #
 # Each line is a GitHub Actions output (key=value). An area runs when any changed file
@@ -10,7 +10,7 @@
 # everything.
 set -euo pipefail
 
-areas=(api web android design)
+areas=(api web android design docs)
 
 # Extended regexes over repository-relative paths.
 declare -A patterns=(
@@ -18,6 +18,7 @@ declare -A patterns=(
   [web]='^(clients/web/|design/|api/openapi\.json$|\.github/workflows/web\.yml$)'
   [android]='^(clients/android/|design/|api/openapi\.json$|\.github/workflows/android\.yml$)'
   [design]='^(design/|clients/web/src/theme/tokens\.|clients/ios/GolfProgress/DesignSystem/DesignTokens\.swift$|clients/android/app/src/main/kotlin/com/golfprogress/app/ui/theme/DesignTokens\.kt$|\.github/workflows/design\.yml$)'
+  [docs]='^(docs/|\.github/workflows/docs\.yml$)'
 )
 
 # Changes to these run every area.

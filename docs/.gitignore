@@ -1,0 +1,5 @@
+node_modules/
+.vitepress/cache/
+.vitepress/dist/
+guide/.vitepress/cache/
+guide/.vitepress/dist/

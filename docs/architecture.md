@@ -4,9 +4,12 @@ GolfProgress helps golfers see progress beyond their score: every round gets a f
 score built from four pillars (Execution, Damage control, Consistency, Habits), plus
 micro-wins, a recommended next focus ("next lever"), and monthly reviews.
 
-So far the product is a back-end API. This document describes the full system: the API
-plus three clients, a **web app**, an **iOS app** and an **Android app**, and the
-decisions behind it. The screens and navigation are in
+This document describes the full system: the API plus three clients, a **web app**, an
+**iOS app** and an **Android app**, and the decisions behind it. As of December 2026 the
+API, the web app ([golfprogress.app](https://golfprogress.app)) and the Android app (Google
+Play) are live, with coaching and subscriptions; the iOS app is paused (see
+[Delivery phases](#delivery-phases)). Coaching is in [`coach-access.md`](coach-access.md),
+subscriptions in [`payments.md`](payments.md). The screens and navigation are in
 [`clients/ux-design.md`](clients/ux-design.md). Deployment configuration is in
 [`deployment.md`](deployment.md), and the database model in [`../db/README.md`](../db/README.md).
 
@@ -88,9 +91,26 @@ That check is the one to require before merging (#59).
 | Web (`web.yml`) | `clients/web/`, `api/openapi.json`, `design/` | ubuntu |
 | Android (`android.yml`) | `clients/android/`, `api/openapi.json`, `design/` | ubuntu |
 | Design (`design.yml`) | `design/` and the generated token files: contrast and drift check | ubuntu |
+| Docs (`docs.yml`) | `docs/`: builds the documentation site and the public user guide, failing on broken links between pages | ubuntu |
 
-Changing the CI setup itself, or `.gitattributes`, runs every area. Documentation-only
-changes run none, and still get a passing **CI result**.
+Changing the CI setup itself, or `.gitattributes`, runs every area. Changes outside
+these areas, such as `infra/` or the root README, run none, and still get a passing
+**CI result**.
+
+## Documentation site
+
+`docs/` is a [VitePress](https://vitepress.dev) site (`docs/package.json`):
+
+- **Locally**, `npm run dev` serves everything: the technical documentation (these pages),
+  the user guide, and the marketing plan. Links to code elsewhere in the repository open
+  on GitHub. Not deployed.
+- **The user guide**, `docs/guide/` in English and `docs/guide/nl/` in Dutch, is also a
+  site of its own (`docs/guide/.vitepress/config.mts`). The web deploy builds it into the
+  web app's output, so it's served at [golfprogress.app/help](https://golfprogress.app/help),
+  open to everyone. The web app links to it from Welcome and Profile → About.
+- **Its videos** are recorded from the web app by a script; see `docs/guide/media/README.md`.
+- When a feature changes what users see, update the guide in both languages in the same
+  pull request.
 
 The iOS client's workflow (`ios.yml`, on macOS) is not part of CI while nobody works on
 iOS: macOS runners bill 10x Linux minutes and can wait a long time for a machine. Run it
@@ -412,17 +432,19 @@ to guess the password.
 
 ## Delivery phases
 
-The GitHub milestones follow these phases:
+The GitHub milestones follow these phases. Status as of December 2026:
 
-| Milestone | Goal |
-|---|---|
-| **M1 Foundation** | Repository structure, OpenAPI spec and generated clients, CI per area, design tokens, and an app shell on each platform where a user can sign in |
-| **M2 MVP** | The core features on all three clients, and the API changes they need |
-| **M3 Beta** | Web on staging, TestFlight and Play internal testing; crash reporting, accessibility pass, privacy policy, password reset |
-| **M4 Launch** | Store listings, store review, production release |
-| **M5 Coaching** | Coach access for adult golfers: invitations and sharing, feedback on rounds and practice, practice goals ([`coach-access.md`](coach-access.md)) |
-| **M6 Juniors** | Junior accounts with a parent's consent, and belts and exams for juniors ([`junior-belts.md`](junior-belts.md)) |
-| **Later** | Offline support, push notifications, and more |
+| Milestone | Goal | Status |
+|---|---|---|
+| **M1 Foundation** | Repository structure, OpenAPI spec and generated clients, CI per area, design tokens, and an app shell on each platform where a user can sign in | Done |
+| **M2 MVP** | The core features on all three clients, and the API changes they need | Done for web and Android |
+| **M3 Beta** | Web on staging, TestFlight and Play internal testing; crash reporting, accessibility pass, privacy policy, password reset | Done for web and Android |
+| **M4 Launch** | Store listings, store review, production release | Done: web on 26 October 2026, then Android on Google Play |
+| **M5 Coaching** | Coach access for adult golfers: invitations and sharing, feedback on rounds and practice, practice goals ([`coach-access.md`](coach-access.md)) | Done, on the API, web and Android |
+| **M7 Payments** | Trial, subscriptions and the Coaching add-on, with Stripe on the web and Google Play on Android ([`payments.md`](payments.md)) | Live since 4 December 2026 |
+| **M6 Juniors** | Junior accounts with a parent's consent, and belts and exams for juniors ([`junior-belts.md`](junior-belts.md)) | Planned |
+| **M2–M6 iOS** | The same features on iOS | Paused: nobody on the team has a Mac or iPhone, and the iOS workflow is out of CI |
+| **Later** | Offline support, push notifications, and more | Planned |
 
 ## Later: offline support
 

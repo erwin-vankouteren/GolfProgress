@@ -1,7 +1,8 @@
 # Subscriptions and payments
 
 How GolfProgress is paid for, on the web and Android; iOS follows later (M2 iOS onwards).
-Settles #303 ("how coaching is priced"). The work: milestone M7 Payments (#308).
+Settles #303 ("how coaching is priced"). The work: milestone M7 Payments (#308). Live in
+production since 4 December 2026; for users it's explained in [`guide/subscription.md`](guide/subscription.md).
 
 ## Decisions
 

@@ -298,6 +298,8 @@ export const nl: Record<string, string> = {
   "profile.deleteAccountFailed": "Je account kon niet worden verwijderd. Probeer het opnieuw.",
   "profile.privacyPolicy": "Privacybeleid",
   "profile.terms": "Gebruiksvoorwaarden",
+  "app.help": "Hulp",
+  "welcome.help": "Zo werkt GolfProgress",
   "onboarding.units": "Welke eenheden gebruik je?",
   "onboarding.tracking": "Hoeveel wil je bijhouden?",
   "onboarding.goals": "Waarin wil je beter worden?",

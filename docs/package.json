@@ -1,0 +1,24 @@
+{
+  "name": "golfprogress-docs",
+  "private": true,
+  "type": "module",
+  "description": "The documentation site (VitePress): everything locally, and the user guide at golfprogress.app/help.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview",
+    "dev:public": "vitepress dev guide",
+    "build:public": "vitepress build guide",
+    "preview:public": "vitepress preview guide",
+    "record:videos": "node guide/media/record.mjs"
+  },
+  "devDependencies": {
+    "mermaid": "^11.17.2",
+    "playwright": "^1.64.1",
+    "vitepress": "^1.6.4",
+    "vitepress-plugin-mermaid": "^2.0.17"
+  }
+}

@@ -2,6 +2,7 @@ import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { FormattedMessage, useIntl, type IntlShape } from "react-intl";
 import { Link, useLocation, useNavigate } from "react-router";
 import { ApiProblem } from "../api";
+import { helpUrl } from "../common/help";
 import { messages, type PlainMessage } from "../i18n/messages";
 import { useSession } from "../session/SessionContext";
 import { useSlow } from "../session/useSlow";
@@ -10,6 +11,7 @@ import "./AuthPages.css";
 /** Welcome, Sign in and Create account (docs/clients/wireframes.md → "Authentication", #69). */
 
 export function WelcomePage() {
+  const intl = useIntl();
   return (
     <AuthFrame>
       <img src="/favicon.svg" alt="" className="auth-logo" width={64} height={64} />
@@ -27,6 +29,11 @@ export function WelcomePage() {
           <FormattedMessage {...messages.signIn} />
         </AuthLink>
       </div>
+      <p className="auth-help">
+        <a href={helpUrl(intl.locale)}>
+          <FormattedMessage {...messages.welcomeHelp} />
+        </a>
+      </p>
     </AuthFrame>
   );
 }

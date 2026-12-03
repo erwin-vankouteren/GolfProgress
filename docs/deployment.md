@@ -234,6 +234,10 @@ its environment's API.
   strict-origin-when-cross-origin`; a `Permissions-Policy` turning off camera, microphone,
   location and payment; and HSTS. `e2e/security-headers.spec.ts` runs the app under the
   same headers and fails on any policy violation.
+- **The user guide** at `/help`: the deploy builds `docs/guide` (VitePress) into
+  `dist/help`. `/help` redirects to `/help/`, the guide's pages are left out of the deep
+  link fallback, and they get their own Content Security Policy, which also allows inline
+  styles: the guide's theme sets a few in its HTML. Scripts stay limited to the site's own.
 
 ## Crash reporting
 

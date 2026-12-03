@@ -635,6 +635,8 @@ export const plainMessages = defineMessages({
   },
   privacyPolicy: { id: "profile.privacyPolicy", defaultMessage: "Privacy policy" },
   termsOfUse: { id: "profile.terms", defaultMessage: "Terms of use" },
+  help: { id: "app.help", defaultMessage: "Help" },
+  welcomeHelp: { id: "welcome.help", defaultMessage: "How GolfProgress works" },
 
   // Onboarding (#111)
   onboardingUnitsTitle: { id: "onboarding.units", defaultMessage: "Which units do you use?" },
