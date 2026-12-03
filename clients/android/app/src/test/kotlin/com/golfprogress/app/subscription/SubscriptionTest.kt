@@ -87,6 +87,15 @@ class PlanRulesTest {
         assertTrue(canLog(Fixtures.user(plan = UserResponse.Plan.Subscribed)))
         assertTrue(canLog(null))
     }
+
+    @Test
+    fun `manage in Play opens the list of subscriptions with Coaching, so it can be cancelled too`() {
+        assertEquals(
+            "https://play.google.com/store/account/subscriptions?sku=premium&package=com.golfprogress.app",
+            manageInPlayUrl(withCoaching = false),
+        )
+        assertEquals("https://play.google.com/store/account/subscriptions", manageInPlayUrl(withCoaching = true))
+    }
 }
 
 /** Profile → Subscription's states (#314). */

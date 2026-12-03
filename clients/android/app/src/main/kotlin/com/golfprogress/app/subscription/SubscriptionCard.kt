@@ -40,9 +40,17 @@ import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-/** Where Play manages this app's subscription: its own page in the Play Store. */
-fun manageInPlayUrl(productId: String = PlayProduct.Premium.productId): String =
-    "https://play.google.com/store/account/subscriptions?sku=$productId&package=${BuildConfig.APPLICATION_ID}"
+/**
+ * Where Play manages this app's subscriptions. Without Coaching: the GolfProgress
+ * subscription's own page. With it: the Play Store's list of subscriptions, since Coaching
+ * is a second subscription there, and a page for one of them leaves no way to the other.
+ */
+fun manageInPlayUrl(withCoaching: Boolean = false): String =
+    if (withCoaching) {
+        "https://play.google.com/store/account/subscriptions"
+    } else {
+        "https://play.google.com/store/account/subscriptions?sku=${PlayProduct.Premium.productId}&package=${BuildConfig.APPLICATION_ID}"
+    }
 
 /** Profile → Subscription (#314). */
 @Composable
@@ -136,7 +144,7 @@ private fun Subscribed(
     }
     val uriHandler = LocalUriHandler.current
     OutlinedButton(
-        onClick = { uriHandler.openUri(manageInPlayUrl()) },
+        onClick = { uriHandler.openUri(manageInPlayUrl(withCoaching = subscription.coachingAddOn)) },
         modifier = Modifier.heightIn(min = DesignTokens.touchTarget),
     ) { Text(stringResource(R.string.manage_in_google_play)) }
 }
