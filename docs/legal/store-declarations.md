@@ -126,7 +126,7 @@ Profile → Delete account).
 - [x] Coaching: the data safety form above is entered in Play Console (submitted 2026-11-21,
       adding Other in-app messages for feedback).
 - [ ] Coaching on iOS: the App Privacy answers above are entered in App Store Connect.
-- [ ] Subscriptions: **Financial info → Purchase history** added to the data safety form in
-      Play Console (Policy → App content → Data safety) before payments launch.
+- [x] Subscriptions: **Financial info → Purchase history** added to the data safety form in
+      Play Console (submitted 2026-12-03; Monitor and improve → Policy and programs → App content → Data safety).
 - [ ] Subscriptions: the Play listing shows **Contains in-app purchases** (Play adds it once
       subscriptions are active; check Store presence → Main store listing).
