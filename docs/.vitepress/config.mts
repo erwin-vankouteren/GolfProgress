@@ -69,6 +69,7 @@ export default withMermaid(
             text: "Marketing",
             items: [
               { text: "Campaign plan", link: "/marketing/" },
+              { text: "First steps", link: "/marketing/first-steps" },
               { text: "Posts in English", link: "/marketing/posts-en" },
               { text: "Posts in Dutch", link: "/marketing/posts-nl" },
             ],

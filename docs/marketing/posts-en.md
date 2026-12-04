@@ -20,7 +20,7 @@ Hashtags: always `#ProgressBeyondTheScore`, plus two or three of `#golf`, `#golf
 > Ever had that? Your swing felt better, you hit more fairways, you kept the ball out of
 > the water. And the score just doesn't show it.
 >
-> Something's coming for that. Follow along. ⛳
+> We're amateur golfers too, and we're building something for that. Follow along. ⛳
 >
 > #ProgressBeyondTheScore #golf #amateurgolf
 
@@ -37,12 +37,14 @@ Hashtags: always `#ProgressBeyondTheScore`, plus two or three of `#golf`, `#golf
 **Show:** a photo of you with your golf bag, or at your desk with the app open. Make the
 story yours: change any line that isn't true for you.
 
+> I'm an amateur golfer: [how often you play, your handicap, your club].
+>
 > For years I tracked my golf with one number: my score.
 >
 > And for years that number told me I wasn't getting better, while I knew I was. Fewer
 > penalties. Steadier holes. More practice. None of it showed up on the card.
 >
-> So I built something that does show it.
+> So I built something that does show it. By an amateur golfer, for amateur golfers.
 >
 > Next week I'm launching GolfProgress: a golf app that gives every round a fitness score,
 > made of four parts (execution, damage control, consistency and habits), plus the one
@@ -69,7 +71,8 @@ isn't a bad round."
 
 > A bad scorecard isn't a bad round. ⛳
 >
-> GolfProgress is here. Log a round in under a minute, and see:
+> GolfProgress is here. Made by amateur golfers, for amateur golfers.
+> Log a round in under a minute, and see:
 > ✅ a fitness score out of 100
 > ✅ up to three micro-wins: what went well
 > 🎯 your next focus: one thing to work on
@@ -84,8 +87,8 @@ isn't a bad round."
 
 > Today GolfProgress goes live. 🎉
 >
-> It's a golf app for players who want to improve without turning every round into
-> homework. Log a round in under a minute, and you get:
+> It's a golf app by amateur golfers, for amateur golfers: for everyone who wants to
+> improve without turning every round into homework. Log a round in under a minute, and you get:
 >
 > → a fitness score, from four parts: execution, damage control, consistency and habits,
 > each compared with your own recent rounds
@@ -104,7 +107,8 @@ isn't a bad round."
 
 > GolfProgress is live. ⛳
 >
-> A golf app that shows the progress your score hides. 🧵
+> A golf app by amateur golfers, for amateur golfers, that shows the progress your score
+> hides. 🧵
 
 > 1/ Every round gets a fitness score out of 100. Not just strokes: execution, damage
 > control, consistency and habits, each compared with YOUR recent rounds.
@@ -129,7 +133,7 @@ isn't a bad round."
 3. "2. Get your fitness score." (screenshot of the score with its four parts)
 4. "3. See your micro-wins." (screenshot)
 5. "4. Work on one thing: your next focus." (screenshot)
-6. "30 days free · golfprogress.app"
+6. "By amateur golfers, for amateur golfers · 30 days free · golfprogress.app"
 
 > Four steps, under a minute. Swipe ➡️
 >
@@ -162,7 +166,7 @@ Consistency, Habits, and a last slide "Each worth 25 points. Together: your fitn
 > Most of us don't lose strokes on great shots we didn't hit. We lose them on the
 > penalty on 7 and the triple on 12.
 >
-> GolfProgress gives it its own part of your score.
+> We're amateurs too, so GolfProgress gives it its own part of your score.
 
 ### 11. LinkedIn
 
@@ -301,6 +305,9 @@ Consistency, Habits, and a last slide "Each worth 25 points. Together: your fitn
 >
 > It's free for coaches. Your student pays a small add-on.
 >
+> We built it as amateur golfers, for amateur golfers. And the best thing that can happen to
+> an amateur is a good coach.
+>
 > If you teach golf and want to try it with one or two students, send me a message. I'll
 > help you set it up.
 >
@@ -363,8 +370,8 @@ permission.
 
 **First message** (Instagram DM or LinkedIn), after following them for a while:
 
-> Hi [name], I enjoy your [videos/tips on short game, etc.]. I've built GolfProgress, an app
-> where golfers log their rounds and practice in under a minute. They can invite their
+> Hi [name], I enjoy your [videos/tips on short game, etc.]. I'm an amateur golfer, and I've built
+> GolfProgress, an app where golfers log their rounds and practice in under a minute. They can invite their
 > coach, who then sees their rounds and practice between lessons, gives feedback, and sets
 > practice goals. It's free for coaches.
 >
@@ -380,6 +387,7 @@ permission.
 
 | Comment | Reply |
 |---|---|
+| "Who's behind this?" | "Amateur golfers, like you. We built the app we wanted for our own game. 🏌️" |
 | "Is there an iPhone app?" | "Not yet, but golfprogress.app works great in Safari: add it to your home screen. 📱" |
 | "What does it cost?" | "Free for 30 days, everything included. Then €2.99 a month or €29 a year." |
 | "Does it do GPS / distances?" | "No, it's about what happened in your round and what to work on next. It works next to any GPS app." |

@@ -2,7 +2,8 @@
 
 The plan for making golfers aware of GolfProgress and building a community around it,
 on **Instagram**, **LinkedIn** and **X**, in **Dutch and English**. The ready-to-post
-messages are in [Posts in English](posts-en.md) and [Posts in Dutch](posts-nl.md).
+messages are in [Posts in English](posts-en.md) and [Posts in Dutch](posts-nl.md), and
+[First steps](first-steps.md) walks through setting up the accounts, the first posts and ads.
 
 This page is for whoever runs GolfProgress's social media. It's in the local docs site
 only, not on golfprogress.app.
@@ -17,6 +18,30 @@ and the card says 94 anyway. That frustration is the hook, and GolfProgress is t
 
 **Campaign hashtags:** `#ProgressBeyondTheScore` (English) and `#MeerDanJeScore` (Dutch).
 Use them on every post, so the community has one place to find each other.
+
+## Who's behind it
+
+> **By amateur golfers, for amateur golfers.**
+>
+> *Door amateurgolfers, voor amateurgolfers.*
+
+Say this out loud, and often. GolfProgress isn't made by a tour pro, a golf brand or a
+stats company. It's made by people who play on weekends, lose balls on the 7th and
+three-putt the 18th, just like the people we're talking to. That's why it measures what
+amateurs actually lose strokes on (penalties, blow-up holes, three-putts), compares you
+with your own rounds instead of with a pro or a handicap, and counts the habits you
+control.
+
+Where it goes:
+
+- **Every profile bio**, next to "Progress beyond the score".
+- **The founder story and the launch posts**: say it in the first lines.
+- **The last slide of every carousel**, above the link.
+- **Messages to coaches**: we're the amateurs, they're the pros. GolfProgress is for
+  amateur golfers *and the pros who teach them*.
+
+Keep it true: say "we" and show the people who build it, on the course. Don't suggest
+the app was designed by pros or a club, and don't use it to put pros down.
 
 ## Goals for the first 12 weeks
 
@@ -57,7 +82,7 @@ as a separate campaign within the campaign (see [Coaches](#coaches)).
 
 ## What we say
 
-Six messages, each with the facts behind it. Stick to these facts: no promises about
+Seven messages, each with the facts behind it. Stick to these facts: no promises about
 lowering a handicap, and nothing that isn't in the app yet.
 
 | # | Message | The facts |
@@ -68,18 +93,22 @@ lowering a handicap, and nothing that isn't in the app yet.
 | 4 | **Habits count** | Playing or practising weekly and reflecting earn points, whatever the score |
 | 5 | **Your coach, between lessons** | Invite your coach; they see your rounds, give feedback, set practice goals. Free for coaches |
 | 6 | **Quick, private, yours** | Under a minute to log; no ads, no tracking, data stored in the Netherlands |
+| 7 | **By amateur golfers, for amateur golfers** | Built by people who play weekend golf; damage control and habits are their own parts of the score; you're compared with yourself, not with a pro |
 
 **The offer:** free for 30 days, everything included, no payment details needed. Then
 €2.99 a month or €29 a year; Coaching +€1.99 a month or +€19 a year.
 
 **Where to send people:** [golfprogress.app](https://golfprogress.app) (web, also on
-iPhone), and Google Play for Android. Put the link in the Instagram bio (use a links
-page with both), in LinkedIn's featured section, and in the X profile.
+iPhone), and Google Play for Android. Instagram allows up to five links in the bio: add
+both there, rather than a links page from another service, which would track visitors.
+Put the links in LinkedIn's featured section and the X profile too.
 
 ## Tone of voice
 
 - **Encouraging, never judgmental**, like the app: "3 strokes above your average", not "a bad round".
-- **Golfer to golfer.** Short sentences, real situations: the three-putt on 18, the lost ball on the 7th.
+- **Amateur to amateur.** We play the same courses with the same problems. Say "we", short
+  sentences, real situations: the three-putt on 18, the lost ball on the 7th. Never talk
+  down, and never pretend to be pros.
 - **Honest.** Say what it does, show the app, no exaggeration.
 - **Dutch posts are written in Dutch**, not translated: informal *je*, and the app's own terms
   (fitnessscore, micro-wins, uitschieters, strafslagen).
@@ -94,8 +123,11 @@ page with both), in LinkedIn's featured section, and in the X profile.
 | **Language** | One account, Dutch and English posts alternating; carousels in both | Personal profile in English, Dutch for Dutch golf pros | One account, mostly English; Dutch for Dutch golf topics |
 | **Best time (NL)** | 7:00–8:30, 19:00–21:00 | Tue–Thu 7:30–9:00 | 7:00–9:00, 12:00–13:00, evenings around big tournaments |
 
-**Videos:** the guide's clips (`docs/guide/media/*.webm`) are ready-made screen
-recordings: crop them to 9:16 or 4:5 for Reels, and add a hook in the first second.
+**Videos:** the guide's clips (`docs/guide/media/*.webm`) are landscape (1180×720) with
+captions burned in at the bottom, so cropping them to 9:16 cuts off the captions and most
+of the screen. Use them as they are on LinkedIn and X; for Reels and stories, record
+phone-sized versions with the same script (see [Before you start](#before-you-start)).
+Every platform wants MP4, not WebM. Add a hook in the first second.
 
 ## The first six weeks
 
@@ -149,8 +181,8 @@ GolfProgress in its member newsletter. Offer a short text and an image.
 - **Brand green** `#1F6F43` with white, the app icon, and screenshots of the app itself.
 - **Golf photos you own or have a license for** (your own rounds work well). No logos of
   clubs, tournaments or brands without their permission.
-- **Carousels**: one idea per slide, large text, the last slide with "30 days free at
-  golfprogress.app".
+- **Carousels**: one idea per slide, large text, the last slide with "By amateur golfers,
+  for amateur golfers" and "30 days free at golfprogress.app".
 - **Accessibility**: add alt text to every image, and captions to every video (most people
   watch without sound).
 
@@ -170,15 +202,47 @@ If organic reach is slow after week 2, boost the two best-performing posts:
 
 | | Budget | Target |
 |---|---|---|
-| Instagram | €5 a day for 7 days | Netherlands, 25–65, interests golf |
-| LinkedIn | Skip at first | Expensive per click; organic works better for the founder story |
+| Instagram | €5 a day for 7 days | Netherlands, 30–65, interest golf |
+| LinkedIn | Only in week 5, optional: €10 a day for 5 days | Golf pros by job title; too expensive per click for golfers |
+| X | Skip | The Dutch golf audience on X is small |
 
-Judge it by sign-ups that week, not by likes.
+Judge it by sign-ups that week, not by likes. Costs per platform, and how to set up the
+ad account, are in [First steps](first-steps.md#step-7-advertising).
 
-## Before you start: check
+## Before you start
 
-- [ ] Profiles on Instagram, LinkedIn (a company page and your own profile) and X, with the logo, the line "Progress beyond the score" and the link.
-- [ ] The Google Play listing mentions the subscription and Coaching (see [Play Store listing](../clients/play-store-listing.md)).
-- [ ] 6–8 posts made ahead for weeks 0 and 1.
-- [ ] A 15-minute daily slot for replies.
-- [ ] A spreadsheet to note followers and sign-ups each Monday.
+Everything below needs to be in place before week 0. The app side comes first: the
+campaign sends people to sign up, so sign-up, the trial and paying have to work in
+production.
+
+### The product
+
+- [ ] **Sign up yourself, in production**, on the web and on Android, as a new golfer would: create an account, log a round, see the fitness score.
+- [ ] **Subscribing works in production** on both: Stripe on the web, Google Play on Android (live since 4 December 2026, see [Subscriptions and payments](../payments.md)). Try one real purchase and refund it.
+- [ ] **Coaching works end to end**: invite a coach by email, accept, give feedback. Week 5 depends on it.
+- [ ] The **Google Play listing** mentions the subscription and Coaching (see [Play Store listing](../clients/play-store-listing.md)).
+- [ ] The **user guide** is live at [golfprogress.app/help](https://golfprogress.app/help): replies to questions can link to it.
+
+### Accounts and profiles
+
+- [ ] An **Instagram professional account** (free; needed for insights, links in the bio and Meta Business Suite to schedule posts).
+- [ ] A **LinkedIn company page** for GolfProgress (it needs your own profile as admin), and your own profile updated to say you build it.
+- [ ] An **X account**.
+- [ ] The **same handle** everywhere if you can get it.
+- [ ] On each profile: the app icon (`design/app-icon/play-store-512.png`), "By amateur golfers, for amateur golfers · Progress beyond the score", and the links.
+- [ ] **For a paid boost** only: a Meta ad account with a payment method. Skip until week 2.
+
+### Content
+
+- [ ] **Photos of you, and anyone else who builds it, on the course.** "By amateur golfers" needs faces; posts 1 and 3 need them in week 0.
+- [ ] **Screenshots**: the Play Store ones in `design/store/screenshots/` (English and Dutch) work for carousels.
+- [ ] **Phone-sized videos for Reels**: the guide's clips are landscape. Record portrait versions with the guide's script (`docs/guide/media/record.mjs`, with a phone-sized window), and convert to MP4.
+- [ ] **A carousel template** in the brand green with the app icon (Canva or similar), so each carousel is quick to make.
+- [ ] **6–8 posts made ahead** for weeks 0 and 1, scheduled.
+- [ ] **A consent note** for user stories: a short message the golfer replies "yes" to, naming what you'll share. Keep the replies.
+
+### Time and tracking
+
+- [ ] **A 15-minute daily slot** for replies, and someone reading service@golfprogress.app every day during launch week.
+- [ ] **A spreadsheet** to note followers, sign-ups and subscriptions each Monday.
+- [ ] **The Google Play links with a campaign** per channel (above), saved where you post from.
