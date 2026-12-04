@@ -6,7 +6,7 @@ aan, en verander alles wat niet klopt voor jou. Vervang *[link]* door de juiste 
 (golfprogress.app, of de Google Play-link met de campagne van het kanaal uit het plan).
 
 Hashtags: altijd `#MeerDanJeScore`, plus twee of drie van `#golf`, `#golfnederland`,
-`#golfen`, `#golftips`, `#handicap`, `#golfles`. Op LinkedIn maximaal drie.
+`#golfen`, `#amateurgolf`, `#golftips`, `#handicap`, `#golfles`. Op LinkedIn maximaal drie.
 
 ## Week 0: opwarmen
 
@@ -20,7 +20,7 @@ Hashtags: altijd `#MeerDanJeScore`, plus twee of drie van `#golf`, `#golfnederla
 > Herkenbaar? Je swing voelde beter, je raakte meer fairways, je hield de bal uit het
 > water. En de score laat het gewoon niet zien.
 >
-> Daar komt iets voor. Volg mee. ⛳
+> Wij zijn ook amateurgolfers, en we bouwen er iets voor. Volg mee. ⛳
 >
 > #MeerDanJeScore #golf #golfnederland
 
@@ -37,12 +37,15 @@ Hashtags: altijd `#MeerDanJeScore`, plus twee of drie van `#golf`, `#golfnederla
 **Laat zien:** een foto van jou met je golftas, of achter je bureau met de app open.
 Maak het verhaal van jou: verander elke zin die niet klopt.
 
+> Ik ben amateurgolfer: [hoe vaak je speelt, je handicap, je club].
+>
 > Jarenlang hield ik mijn golf bij met één getal: mijn score.
 >
 > En jarenlang zei dat getal dat ik niet beter werd, terwijl ik wist dat het wel zo was.
 > Minder strafslagen. Rustigere holes. Meer trainen. Niets daarvan stond op de kaart.
 >
-> Dus heb ik iets gebouwd dat het wél laat zien.
+> Dus heb ik iets gebouwd dat het wél laat zien. Door een amateurgolfer, voor
+> amateurgolfers.
 >
 > Volgende week lanceer ik GolfProgress: een golfapp die elke ronde een fitnessscore geeft,
 > opgebouwd uit vier delen (uitvoering, schadebeperking, consistentie en gewoontes), plus
@@ -69,7 +72,8 @@ tekst "Een slechte scorekaart is geen slechte ronde."
 
 > Een slechte scorekaart is geen slechte ronde. ⛳
 >
-> GolfProgress is er. Voer je ronde in minder dan een minuut in, en zie:
+> GolfProgress is er. Door amateurgolfers, voor amateurgolfers.
+> Voer je ronde in minder dan een minuut in, en zie:
 > ✅ een fitnessscore van 0 tot 100
 > ✅ tot drie micro-wins: wat er goed ging
 > 🎯 je volgende focus: één ding om aan te werken
@@ -84,8 +88,8 @@ tekst "Een slechte scorekaart is geen slechte ronde."
 
 > Vandaag gaat GolfProgress live. 🎉
 >
-> Een golfapp voor spelers die beter willen worden, zonder van elke ronde huiswerk te
-> maken. Voer een ronde in minder dan een minuut in, en je krijgt:
+> Een golfapp door amateurgolfers, voor amateurgolfers: voor iedereen die beter wil
+> worden, zonder van elke ronde huiswerk te maken. Voer een ronde in minder dan een minuut in, en je krijgt:
 >
 > → een fitnessscore uit vier delen: uitvoering, schadebeperking, consistentie en
 > gewoontes, elk vergeleken met je eigen recente rondes
@@ -104,7 +108,8 @@ tekst "Een slechte scorekaart is geen slechte ronde."
 
 > GolfProgress is live. ⛳
 >
-> Een golfapp die de vooruitgang laat zien die je score verbergt. 🧵
+> Een golfapp door amateurgolfers, voor amateurgolfers, die de vooruitgang laat zien die
+> je score verbergt. 🧵
 
 > 1/ Elke ronde krijgt een fitnessscore van 0 tot 100. Niet alleen slagen: uitvoering,
 > schadebeperking, consistentie en gewoontes, vergeleken met JOUW recente rondes.
@@ -129,7 +134,7 @@ tekst "Een slechte scorekaart is geen slechte ronde."
 3. "2. Krijg je fitnessscore." (screenshot van de score met de vier delen)
 4. "3. Zie je micro-wins." (screenshot)
 5. "4. Werk aan één ding: je volgende focus." (screenshot)
-6. "30 dagen gratis · golfprogress.app"
+6. "Door amateurgolfers, voor amateurgolfers · 30 dagen gratis · golfprogress.app"
 
 > Vier stappen, minder dan een minuut. Swipe ➡️
 >
@@ -162,7 +167,7 @@ Consistentie, Gewoontes, en als laatste "Elk tot 25 punten. Samen: je fitnesssco
 > We verliezen geen slagen op prachtige slagen die we niet sloegen. We verliezen ze op de
 > strafslag op 7 en de triple op 12.
 >
-> In GolfProgress is het een eigen onderdeel van je score.
+> Wij zijn ook amateurs. Daarom is het in GolfProgress een eigen onderdeel van je score.
 
 ### 11. LinkedIn
 
@@ -301,6 +306,9 @@ Consistentie, Gewoontes, en als laatste "Elk tot 25 punten. Samen: je fitnesssco
 >
 > Voor coaches is het gratis. Je leerling betaalt een kleine uitbreiding.
 >
+> We bouwden het als amateurgolfers, voor amateurgolfers. En het beste wat een amateur kan
+> overkomen, is een goede golfleraar.
+>
 > Geef je golfles en wil je het proberen met een of twee leerlingen? Stuur me een bericht,
 > dan help ik je op weg.
 >
@@ -363,8 +371,8 @@ toestemming.
 
 **Eerste bericht** (Instagram of LinkedIn), nadat je ze een tijdje volgt:
 
-> Hoi [naam], ik volg je [video's/tips over het korte spel enzovoort] met plezier. Ik heb
-> GolfProgress gebouwd, een app waarin golfers hun rondes en trainingen in minder dan een
+> Hoi [naam], ik volg je [video's/tips over het korte spel enzovoort] met plezier. Ik ben
+> amateurgolfer en heb GolfProgress gebouwd, een app waarin golfers hun rondes en trainingen in minder dan een
 > minuut invoeren. Ze kunnen hun golfleraar uitnodigen, die dan tussen de lessen door hun
 > rondes en trainingen ziet, feedback geeft en trainingsdoelen instelt. Voor coaches is het
 > gratis.
@@ -381,6 +389,7 @@ toestemming.
 
 | Reactie | Antwoord |
 |---|---|
+| "Wie zitten hierachter?" | "Amateurgolfers, net als jij. We bouwden de app die we zelf wilden voor ons spel. 🏌️" |
 | "Is er een iPhone-app?" | "Nog niet, maar golfprogress.app werkt prima in Safari: zet hem op je beginscherm. 📱" |
 | "Wat kost het?" | "30 dagen gratis, alles inbegrepen. Daarna € 2,99 per maand of € 29 per jaar." |
 | "Doet het ook GPS / afstanden?" | "Nee, het gaat om wat er in je ronde gebeurde en waar je daarna aan werkt. Het werkt naast elke GPS-app." |

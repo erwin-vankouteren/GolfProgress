@@ -18,7 +18,15 @@ export default withMermaid(
     cleanUrls: true,
     lastUpdated: true,
     // The logo is the guide's, so both sites share one copy.
-    vite: { publicDir: path.resolve(import.meta.dirname, "../guide/public") },
+    vite: {
+      publicDir: path.resolve(import.meta.dirname, "../guide/public"),
+      // On IPv4: by default the dev server can end up on IPv6 only, which some browsers
+      // don't try for "localhost".
+      server: { host: "127.0.0.1" },
+      // Mermaid's fastdom is CommonJS; pre-bundled with mermaid, the dev server can load it
+      // (the build doesn't need this).
+      optimizeDeps: { include: ["mermaid", "mermaid > fastdom"] },
+    },
     head: [["link", { rel: "icon", href: "/logo.svg", type: "image/svg+xml" }]],
     markdown: {
       // The docs link to code and READMEs elsewhere in the repository, and to PDFs: those
@@ -61,6 +69,7 @@ export default withMermaid(
             text: "Marketing",
             items: [
               { text: "Campaign plan", link: "/marketing/" },
+              { text: "First steps", link: "/marketing/first-steps" },
               { text: "Posts in English", link: "/marketing/posts-en" },
               { text: "Posts in Dutch", link: "/marketing/posts-nl" },
             ],

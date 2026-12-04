@@ -1,15 +1,203 @@
-/* GolfProgress's brand green (design/tokens.json → color.light.primary and .dark.primary). */
+/*
+ * GolfProgress's look for both documentation sites: the public guide at golfprogress.app/help
+ * and the full local site. Colours come from design/tokens.json: the brand green
+ * (color.*.primary), the flag's gold (color.dark.warning) and the four pillar colours.
+ */
 :root {
   --vp-c-brand-1: #1f6f43;
   --vp-c-brand-2: #2a8553;
   --vp-c-brand-3: #1f6f43;
   --vp-c-brand-soft: #d4eddc;
+
+  --gp-gold: #f5b65a;
+  --gp-deep: #0b3d21;
+  --gp-execution: #2563eb;
+  --gp-damage: #c2410c;
+  --gp-consistency: #7c3aed;
+  --gp-habits: #15803d;
+  --gp-shadow: 0 1px 2px rgba(11, 61, 33, 0.06), 0 8px 24px rgba(11, 61, 33, 0.08);
+
+  /* The hero: the name in a green gradient, with a green and gold glow behind the image. */
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #0b3d21 0%, #1f6f43 45%, #2a8553 100%);
+  --vp-home-hero-image-background-image: linear-gradient(135deg, #7bd49b 20%, #f5b65a 80%);
+  --vp-home-hero-image-filter: blur(56px);
 }
+
 .dark {
   --vp-c-brand-1: #7bd49b;
   --vp-c-brand-2: #5fc283;
   --vp-c-brand-3: #1c5235;
   --vp-c-brand-soft: rgba(123, 212, 155, 0.16);
+
+  --gp-execution: #7aa7ff;
+  --gp-damage: #ff9a62;
+  --gp-consistency: #b79bff;
+  --gp-habits: #6fd68f;
+  --gp-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+
+  --vp-home-hero-name-background: linear-gradient(120deg, #7bd49b 30%, #f5b65a 100%);
+  --vp-home-hero-image-background-image: linear-gradient(135deg, #1f6f43 20%, #8a5300 80%);
+}
+
+/* ---- Home pages ------------------------------------------------------------------- */
+
+/* A soft fairway-green wash behind the hero. */
+.VPHome {
+  background:
+    radial-gradient(ellipse 80% 420px at 50% -60px, var(--vp-c-brand-soft), transparent 70%),
+    var(--vp-c-bg);
+}
+
+.VPHero .name {
+  letter-spacing: -0.02em;
+}
+
+/* A screenshot as the hero image looks like a phone, with room for it above the title on
+   narrow screens. */
+.VPHome .VPHero .image-container:has(.image-src[src*="/screens/"]) {
+  height: 310px;
+}
+
+@media (max-width: 959px) {
+  .VPHome .VPHero .image:has(.image-src[src*="/screens/"]) {
+    margin-bottom: 8px;
+  }
+}
+.VPHome .VPHero .image-src[src*="/screens/"] {
+  max-width: none;
+  max-height: none;
+  width: 150px;
+  border-radius: 22px;
+  border: 6px solid #1b1f1a;
+  box-shadow: 0 24px 48px rgba(11, 61, 33, 0.25);
+}
+
+@media (min-width: 640px) {
+  .VPHome .VPHero .image-container:has(.image-src[src*="/screens/"]) {
+    height: 390px;
+  }
+  .VPHome .VPHero .image-src[src*="/screens/"] {
+    width: 190px;
+    border-radius: 28px;
+    border-width: 8px;
+  }
+}
+
+@media (min-width: 960px) {
+  .VPHome .VPHero .image-container:has(.image-src[src*="/screens/"]) {
+    height: 480px;
+  }
+  .VPHome .VPHero .image-src[src*="/screens/"] {
+    width: 250px;
+    border-radius: 34px;
+    border-width: 10px;
+  }
+}
+
+/* Feature cards: an icon tile in one of the app's colours, a lift on hover. */
+.VPFeatures .VPFeature {
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  box-shadow: var(--gp-shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.VPFeatures a.VPFeature:hover {
+  transform: translateY(-3px);
+  border-color: var(--vp-c-brand-1);
+}
+
+.VPFeatures .item {
+  --gp-accent: var(--vp-c-brand-1);
+}
+.VPFeatures .item:nth-child(6n + 2) { --gp-accent: var(--gp-execution); }
+.VPFeatures .item:nth-child(6n + 3) { --gp-accent: var(--gp-damage); }
+.VPFeatures .item:nth-child(6n + 4) { --gp-accent: var(--gp-consistency); }
+.VPFeatures .item:nth-child(6n + 5) { --gp-accent: var(--gp-habits); }
+.VPFeatures .item:nth-child(6n + 6) { --gp-accent: #b77a1f; }
+.dark .VPFeatures .item:nth-child(6n + 6) { --gp-accent: var(--gp-gold); }
+
+.VPFeatures .VPFeature .icon {
+  color: var(--gp-accent);
+  background: color-mix(in srgb, var(--gp-accent) 14%, transparent);
+  border-radius: 12px;
+}
+
+.VPFeatures .VPFeature .icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- Pages ------------------------------------------------------------------------- */
+
+.vp-doc h1 {
+  letter-spacing: -0.02em;
+}
+
+.vp-doc h1::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--vp-c-brand-1), var(--gp-gold));
+}
+
+.vp-doc h2 {
+  border-top-color: transparent;
+}
+
+.vp-doc table {
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.vp-doc th {
+  background: var(--vp-c-brand-soft);
+}
+
+/* A table with an empty header row (| | |) shows no header. */
+.vp-doc thead:not(:has(th:not(:empty))) {
+  display: none;
+}
+
+.vp-doc tr,
+.vp-doc th,
+.vp-doc td {
+  border: none;
+}
+
+.vp-doc tbody tr + tr td,
+.vp-doc thead:has(th:not(:empty)) + tbody tr:first-child td {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc tr:nth-child(2n) {
+  background: transparent;
+}
+
+/* Blockquotes, such as the ready-to-post messages, look like cards. */
+.vp-doc blockquote {
+  border-left: 4px solid var(--vp-c-brand-1);
+  border-radius: 0 12px 12px 0;
+  background: var(--vp-c-bg-soft);
+  padding: 12px 20px;
+}
+
+.vp-doc blockquote > p {
+  color: var(--vp-c-text-1);
 }
 
 /* The guide's videos: full width, with the controls the browser gives. */
@@ -17,5 +205,6 @@
   width: 100%;
   border-radius: 12px;
   border: 1px solid var(--vp-c-divider);
+  box-shadow: var(--gp-shadow);
   margin: 16px 0;
 }

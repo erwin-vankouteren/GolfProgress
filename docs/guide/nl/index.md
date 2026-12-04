@@ -1,19 +1,52 @@
-# Welkom bij GolfProgress
+---
+layout: home
+title: Welkom
+hero:
+  name: GolfProgress
+  text: Meer dan je score
+  tagline: Voer een ronde in minder dan een minuut in. Zie wat er goed ging, en het ene ding om daarna aan te werken. Deze handleiding laat zien hoe, met korte video's.
+  image:
+    src: /screens/round.nl.jpg
+    alt: Een ronde in GolfProgress, met een fitnessscore van 82, opgebouwd uit Uitvoering, Schadebeperking, Consistentie en Gewoontes.
+  actions:
+    - theme: brand
+      text: Aan de slag
+      link: ./getting-started.md
+    - theme: alt
+      text: Open GolfProgress
+      link: https://golfprogress.app
+features:
+  - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>'
+    title: Een ronde invoeren
+    details: Alleen het aantal slagen is verplicht. Putts, strafslagen en meer voeg je toe als je wilt.
+    link: ./log-a-round.md
+  - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17a9 9 0 1 1 17 0"/><path d="m12 14 4-5"/><circle cx="12" cy="14" r="1.5"/></svg>'
+    title: Je fitnessscore
+    details: Een score van 0 tot 100 in vier delen, elk vergeleken met je eigen recente rondes.
+    link: ./fitness-score.md
+  - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>'
+    title: Micro-wins en je volgende focus
+    details: Tot drie dingen die goed gingen, en het ene ding om de volgende keer aan te werken.
+    link: ./micro-wins-and-next-focus.md
+  - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3"/><path d="M6 4h11l-3 4 3 4H6"/></svg>'
+    title: Training
+    details: Voer een training in een paar seconden in. Elke week trainen telt mee voor je score.
+    link: ./practice.md
+  - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>'
+    title: Voortgang en maandoverzichten
+    details: Zie je ontwikkeling door de tijd, en een kort overzicht van elke maand.
+    link: ./progress.md
+  - icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>'
+    title: Je coach, tussen de lessen door
+    details: Nodig je golfleraar uit om je rondes te volgen, feedback te geven en trainingsdoelen in te stellen.
+    link: ./coaching.md
+---
 
-GolfProgress laat je vooruitgang in golf zien, **verder dan je score**. Ook een ronde met
-veel slagen kan vooruitgang laten zien: minder strafslagen, rustigere holes, of gewoon de
-gewoonte om elke week te spelen en te trainen. GolfProgress maakt dat zichtbaar.
+## Welkom bij GolfProgress
 
-Na elke ronde krijg je:
-
-- een **fitnessscore** van 0 tot 100, opgebouwd uit vier delen: Uitvoering,
-  Schadebeperking, Consistentie en Gewoontes;
-- tot drie **micro-wins**: wat er goed ging;
-- **je volgende focus**: het ene ding om de volgende keer aan te werken;
-- en elke maand, als je wilt, een **maandoverzicht** van hoe het ging.
-
-Je kunt ook je **training** bijhouden, na een ronde een korte **reflectie** schrijven, en
-je **coach** uitnodigen om je voortgang te volgen en feedback te geven.
+Ook een ronde met veel slagen kan vooruitgang laten zien: minder strafslagen, rustigere
+holes, of gewoon de gewoonte om elke week te spelen en te trainen. GolfProgress maakt dat
+zichtbaar. Na een ronde kun je ook een korte **reflectie** schrijven.
 
 ## Waar je het gebruikt
 
